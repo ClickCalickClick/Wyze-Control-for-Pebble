@@ -40,6 +40,34 @@ var REFRESH_RETRY_MAX = 3;
 var REFRESH_RETRY_BASE_MS = 2000;
 var s_refresh_retry_attempts = 0;
 
+// ============================================================================
+// RE-AUTH SELF-TEST HARNESS  (development/testing only)
+// Set TEST_REAUTH = true, rebuild, install on gabbro, then open the settings page
+// once to sign in. The harness forces the session to die and verifies the app
+// silently reconnects from the saved credential — looping several times so you can
+// confirm it works EVERY time. Watch results with:  pebble logs --emulator gabbro
+// Set TEST_REAUTH back to false to disable. See test_menu_instructions.md.
+// ============================================================================
+var TEST_REAUTH = false;
+var TEST_REAUTH_ITERATIONS = 3;   // how many forced-expiry cycles to run
+var TEST_REAUTH_GAP_MS = 2500;    // pause between cycles (avoid hammering Wyze auth)
+var s_selftest_running = false;
+
+// Guards against two concurrent logins. Wyze invalidates an earlier access token when
+// a second login lands, so overlapping logins (e.g. the 'ready' event and the watch's
+// 'AppReady' message firing together) would kill each other's tokens. When a login is
+// already running, later callers wait on it instead of starting their own.
+var s_auth_in_flight = false;
+var s_auth_waiters = [];
+
+function notifyAuthWaiters(err) {
+  var waiters = s_auth_waiters;
+  s_auth_waiters = [];
+  for (var i = 0; i < waiters.length; i++) {
+    try { waiters[i](err); } catch (e) { console.log('auth waiter error: ' + e); }
+  }
+}
+
 var jpegDecode = require('jpeg-js').decode;
 
 function generateUUID() {
@@ -119,10 +147,27 @@ function syncSettingsFromClayStorage() {
     return;
   }
   SETTINGS = parsed;
+
+  // Persist the default-on "Stay Signed In" state so it is explicit in storage rather
+  // than relying on the implicit Clay UI default (see isAutoReauthEnabled).
+  if (SETTINGS.WyzeAutoReauth === undefined || SETTINGS.WyzeAutoReauth === null) {
+    SETTINGS.WyzeAutoReauth = true;
+    try {
+      localStorage.setItem('clay-settings', JSON.stringify(SETTINGS));
+    } catch (writeErr) {
+      console.log('Failed to persist default WyzeAutoReauth: ' + writeErr);
+    }
+  }
 }
 
 function isAutoReauthEnabled() {
-  return SETTINGS.WyzeAutoReauth === true || SETTINGS.WyzeAutoReauth === 1 || SETTINGS.WyzeAutoReauth === '1';
+  // Default-on: the Clay toggle defaults to true, but that default only exists in the
+  // config UI and is NOT written to stored clay-settings until the user saves with the
+  // toggle visible. So a missing/undefined value must be treated as enabled — otherwise
+  // anyone who set up before this toggle existed never gets auto re-auth and is forced
+  // back to the Clay settings page on every token expiry. Only an explicit opt-out
+  // (false/0/"0") disables it.
+  return !(SETTINGS.WyzeAutoReauth === false || SETTINGS.WyzeAutoReauth === 0 || SETTINGS.WyzeAutoReauth === '0');
 }
 
 function hasSavedReauthHash() {
@@ -132,7 +177,50 @@ function hasSavedReauthHash() {
 function clearAuthTokens() {
   localStorage.removeItem('wyze_access_token');
   localStorage.removeItem('wyze_refresh_token');
+  localStorage.removeItem('wyze_token_issued_at');
   wyzeToken = null;
+}
+
+// Conservative assumed access-token lifetime. Wyze does not document a TTL and the
+// developer-API login does not return expires_in (see logTokenResponseShape output);
+// we proactively re-auth a bit before this to avoid the watch hitting a visible 401.
+var WYZE_TOKEN_TTL_MS = 6 * 60 * 60 * 1000; // 6h — refresh/re-auth before this elapses
+
+// Persist a freshly obtained access token plus, only when present, a real refresh
+// token. Guards against storing the literal string "undefined" when the developer-API
+// login omits refresh_token (which would poison every later refresh attempt).
+function storeAccessToken(accessToken, refreshToken) {
+  wyzeToken = accessToken;
+  localStorage.setItem('wyze_access_token', accessToken);
+  localStorage.setItem('wyze_token_issued_at', String(Date.now()));
+  if (typeof refreshToken === 'string' && refreshToken.length > 0 && refreshToken !== 'undefined') {
+    localStorage.setItem('wyze_refresh_token', refreshToken);
+  }
+}
+
+// True when the cached access token is older than the assumed TTL. If we have no
+// record of when it was issued (token cached before issue-time tracking existed), we
+// conservatively treat it as fresh and backfill the timestamp — invalidating a token
+// that may still be valid would needlessly log the user out when refresh is broken.
+function isTokenStale() {
+  var issuedAt = parseInt(localStorage.getItem('wyze_token_issued_at'), 10);
+  if (!issuedAt) {
+    localStorage.setItem('wyze_token_issued_at', String(Date.now()));
+    return false;
+  }
+  return (Date.now() - issuedAt) >= WYZE_TOKEN_TTL_MS;
+}
+
+// Diagnostic: log only the KEYS of a parsed login/refresh response (never values) so
+// we can confirm whether refresh_token / expires_in / access_token_expire are present
+// for the developer-API auth flow without leaking secrets to the JS console.
+function logTokenResponseShape(label, res) {
+  try {
+    var keys = res && typeof res === 'object' ? Object.keys(res) : [];
+    console.log(label + ' response keys: ' + keys.join(', '));
+  } catch (e) {
+    console.log(label + ' response shape log failed: ' + e);
+  }
 }
 
 function isHardRefreshFailure(statusCode, responseJson) {
@@ -267,15 +355,31 @@ function authenticateWyze(rawPassword, callback) {
   }
   
   if (SETTINGS.WyzeEmail && hashedPassword) {
+    // If a login is already running, piggyback on it rather than starting a second one
+    // (concurrent logins invalidate each other's tokens on Wyze's side).
+    if (s_auth_in_flight) {
+      console.log('Auth already in flight; queuing this request.');
+      if (callback) s_auth_waiters.push(callback);
+      return;
+    }
+
     console.log('Exchanging credentials for token...');
     if (rawPassword) {
       setAuthStatus('pending', 'Authenticating with Wyze...');
     } else {
       setAuthStatus('pending', 'Attempting automatic re-auth...');
     }
-    
+
+    s_auth_in_flight = true;
+    // Single exit point: clears the lock, resolves this caller, then any queued waiters.
+    var finish = function(err) {
+      s_auth_in_flight = false;
+      if (callback) callback(err);
+      notifyAuthWaiters(err);
+    };
+
     var nonce = String(Date.now());
-    
+
     var req = new XMLHttpRequest();
     req.open('POST', 'https://auth-prod.api.wyze.com/api/user/login', true);
     req.setRequestHeader('Content-Type', 'application/json');
@@ -283,31 +387,30 @@ function authenticateWyze(rawPassword, callback) {
     req.setRequestHeader('apikey', SETTINGS.WyzeAPIKey);
     req.setRequestHeader('keyid', SETTINGS.WyzeKeyID);
     req.setRequestHeader('User-Agent', 'wyze_android_2.49.0');
-    
+
     req.onload = function() {
       if (req.readyState === 4 && req.status === 200) {
         try {
           var res = JSON.parse(req.responseText);
+          logTokenResponseShape('Login', res);
           if (res.access_token) {
             console.log('Auth success — token received.');
-            wyzeToken = res.access_token;
-            localStorage.setItem('wyze_access_token', res.access_token);
-            localStorage.setItem('wyze_refresh_token', res.refresh_token);
+            storeAccessToken(res.access_token, res.refresh_token);
             setAuthStatus('success', 'Token created and stored successfully.');
-            if (callback) callback(null);
+            finish(null);
           } else if (res.mfa_options && res.mfa_options.length) {
             console.log('MFA challenge returned.');
             setAuthStatus('error', 'MFA challenge required. Not yet supported.');
-            if (callback) callback(new Error('mfa_required'));
+            finish(new Error('mfa_required'));
           } else {
             console.log('No access_token in response.');
             setAuthStatus('error', 'Token not present in Wyze response.');
-            if (callback) callback(new Error('no_access_token'));
+            finish(new Error('no_access_token'));
           }
         } catch (e) {
           console.log('Login parse error:', e);
           setAuthStatus('error', 'Could not parse login response.');
-          if (callback) callback(new Error('parse_error'));
+          finish(new Error('parse_error'));
         }
       } else {
         console.log('Wyze login failed:', req.status);
@@ -319,19 +422,19 @@ function authenticateWyze(rawPassword, callback) {
           }
         } catch (parseErr) {}
         setAuthStatus('error', failureMessage);
-        if (callback) callback(new Error('login_http_' + req.status));
+        finish(new Error('login_http_' + req.status));
       }
     };
     req.onerror = function() {
       setAuthStatus('error', 'Network error contacting Wyze.');
-      if (callback) callback(new Error('network_error'));
+      finish(new Error('network_error'));
     };
     req.send(JSON.stringify({
       email: SETTINGS.WyzeEmail,
       password: hashedPassword,
       nonce: nonce
     }));
-    
+
   } else if (cachedAccessToken) {
     console.log('Using cached Wyze token.');
     wyzeToken = cachedAccessToken;
@@ -516,6 +619,19 @@ function ensureAuth(callback) {
   var cachedAccessToken = localStorage.getItem('wyze_access_token');
   if (cachedAccessToken) {
     wyzeToken = cachedAccessToken;
+    // Proactively renew a token that is likely expired so the watch does not hit a
+    // visible 401 / "sign in needed" flash before recovery kicks in. If renewal fails
+    // we still fall through with the cached token — the per-request 401 path remains
+    // a backstop.
+    if (isTokenStale()) {
+      console.log('Cached token is stale; renewing before use.');
+      recoverAuth(function(err) {
+        // On failure recoverAuth has already set the watch/error state; pass err so the
+        // caller does not overwrite it. On success wyzeToken now holds a fresh token.
+        if (callback) callback(err || null);
+      });
+      return;
+    }
     if (callback) callback(null);
     return;
   }
@@ -612,13 +728,15 @@ function refreshWyzeToken(callback) {
 
     if (req.readyState === 4 && req.status === 200) {
       try {
-        if (json && json.code === 1 && json.data && json.data.access_token) {
+        // The refreshed token may arrive nested under `data` OR at the top level (the
+        // login response puts it at the top level), so accept either shape.
+        var data = (json && json.data) ? json.data : json;
+        var newAccess = data && data.access_token ? data.access_token : null;
+        var newRefresh = data && data.refresh_token ? data.refresh_token : null;
+        if (json && (json.code === 1 || json.msg === 'SUCCESS') && newAccess) {
           console.log('Token refreshed successfully.');
-          wyzeToken = json.data.access_token;
-          localStorage.setItem('wyze_access_token', json.data.access_token);
-          if (json.data.refresh_token) {
-            localStorage.setItem('wyze_refresh_token', json.data.refresh_token);
-          }
+          logTokenResponseShape('Refresh', data);
+          storeAccessToken(newAccess, newRefresh);
           setAuthStatus('success', 'Token refreshed.');
           if (callback) callback({ ok: true });
           return;
@@ -628,15 +746,31 @@ function refreshWyzeToken(callback) {
       }
     }
 
-    if (isHardRefreshFailure(req.status, json)) {
-      console.log('Refresh token hard-failed.');
+    var rcode = json ? json.code : null;
+    var rmsg = json ? (json.msg || json.description) : null;
+    console.log('Refresh failed: http=' + req.status + ' code=' + rcode + ' msg=' + rmsg);
+    logTokenResponseShape('Refresh-fail', json);
+
+    // Classify the failure. A retry only helps for genuinely transient problems —
+    // a 5xx server error. Anything else (an explicit invalid-token code/401/403, OR a
+    // definitive HTTP response that simply did not return a new token, e.g. the 200
+    // "access token is error" that developer-API tokens get from the legacy refresh
+    // endpoint) means refreshing this token will never work. Treat those as HARD so
+    // recoverAuth falls back to a saved-hash login — which is what actually recovers
+    // the session — instead of burning retries and giving up.
+    if (req.status >= 500) {
+      console.log('Refresh token transient failure (server 5xx).');
+      if (callback) callback({ ok: false, hardFailure: false, reason: 'server_5xx' });
+    } else if (isHardRefreshFailure(req.status, json)) {
+      console.log('Refresh token hard-failed (recognized invalid-token signal).');
       if (callback) callback({ ok: false, hardFailure: true, reason: 'invalid_refresh' });
     } else {
-      console.log('Refresh token transient failure. status=' + req.status);
-      if (callback) callback({ ok: false, hardFailure: false, reason: 'transient' });
+      console.log('Refresh did not yield a token; treating as hard failure to force re-auth.');
+      if (callback) callback({ ok: false, hardFailure: true, reason: 'refresh_unusable' });
     }
   };
   req.onerror = function() {
+    console.log('Refresh token network error.');
     if (callback) callback({ ok: false, hardFailure: false, reason: 'network_error' });
   };
   var payload = buildWyzeBasePayload();
@@ -1665,10 +1799,18 @@ function wyzeLogout() {
     var payload = buildWyzeBasePayload();
     req.send(JSON.stringify(payload));
   }
-  // Clear all local tokens
-  localStorage.removeItem('wyze_access_token');
-  localStorage.removeItem('wyze_refresh_token');
-  wyzeToken = null;
+  // Clear all local tokens (also removes wyze_token_issued_at)
+  clearAuthTokens();
+  // SECURITY: an explicit logout must leave nothing that can sign back in. Remove the
+  // saved password hash so "Stay Signed In" cannot silently re-auth after logout.
+  if (SETTINGS.WyzePasswordHash) {
+    delete SETTINGS.WyzePasswordHash;
+    try {
+      localStorage.setItem('clay-settings', JSON.stringify(SETTINGS));
+    } catch (e) {
+      console.log('Failed to clear saved hash on logout: ' + e);
+    }
+  }
   deviceList = [];
   setAuthStatus('none', null);
   sendAuthStatusToWatch(0);
@@ -1677,9 +1819,116 @@ function wyzeLogout() {
   console.log('Logged out. Tokens cleared.');
 }
 
+// Confirm the freshly-obtained token actually works by making one authenticated call.
+// A brand-new token can take a moment to become active on Wyze's backend, so on a
+// transient rejection we wait briefly and retry once before declaring failure (this
+// mirrors real usage, where the next user action is always seconds later). cb(ok, detail).
+function verifySession(cb, attempt) {
+  attempt = attempt || 1;
+  if (!wyzeToken || wyzeToken === 'EXPIRED_TEST_TOKEN') { cb(false, 'no usable token'); return; }
+  var req = new XMLHttpRequest();
+  req.open('POST', 'https://api.wyzecam.com/app/v2/home_page/get_object_list', true);
+  req.setRequestHeader('Content-Type', 'application/json;charset=utf-8');
+  req.onload = function() {
+    if (req.readyState !== 4) return;
+    var code = tryParseCode(req.responseText);
+    // Wyze returns `code` as the string "1" on this endpoint, so compare loosely —
+    // exactly as the production device/toggle handlers do.
+    var ok = req.status === 200 && (code === 1 || code === '1');
+    if (!ok && attempt < 2) {
+      console.log('[SELFTEST] verify attempt ' + attempt + ' got http=' + req.status +
+        ' code=' + code + '; retrying after settle delay.');
+      setTimeout(function() { verifySession(cb, attempt + 1); }, 2000);
+      return;
+    }
+    cb(ok, 'http=' + req.status + ' code=' + code + (attempt > 1 ? ' (attempt ' + attempt + ')' : ''));
+  };
+  req.onerror = function() {
+    if (attempt < 2) { setTimeout(function() { verifySession(cb, attempt + 1); }, 2000); return; }
+    cb(false, 'network error');
+  };
+  var payload = buildWyzeBasePayload();
+  payload.sv = WYZE_SV_DEVICE_LIST;
+  req.send(JSON.stringify(payload));
+}
+
+// Force the session to look fully expired, then drive the real recovery path and
+// confirm a fresh, working session comes back — with NO Clay interaction. Repeats
+// TEST_REAUTH_ITERATIONS times so a single flaky pass can't masquerade as success.
+function runReauthSelfTest() {
+  if (s_selftest_running) { console.log('[SELFTEST] already running; skipping.'); return; }
+
+  console.log('[SELFTEST] ===== RE-AUTH SELF-TEST =====');
+  console.log('[SELFTEST] persistence check — cached access_token=' +
+    (!!localStorage.getItem('wyze_access_token')) +
+    ', saved hash=' + (!!SETTINGS.WyzePasswordHash) +
+    ', autoReauth=' + isAutoReauthEnabled());
+
+  if (!hasSavedReauthHash()) {
+    console.log('[SELFTEST] SKIP — no saved re-auth credential. Open the settings page, ' +
+      'enable "Stay Signed In", enter your Wyze password, and Save; then run again.');
+    return;
+  }
+
+  s_selftest_running = true;
+  var pass = 0, fail = 0;
+
+  function iterate(n) {
+    if (n > TEST_REAUTH_ITERATIONS) {
+      console.log('[SELFTEST] ===== DONE: ' + pass + ' passed, ' + fail + ' failed — ' +
+        (fail === 0 ? 'ALL PASS ✅' : 'FAILURES ❌') + ' =====');
+      s_selftest_running = false;
+      // Leave the app in a good state for normal use.
+      ensureAuth(function(err) { if (!err) { fetchDevices(); fetchShortcuts(); } });
+      return;
+    }
+
+    console.log('[SELFTEST] --- cycle ' + n + '/' + TEST_REAUTH_ITERATIONS +
+      ': simulating expired access token ---');
+    // Corrupt ONLY the access token and keep the real refresh token, so recoverAuth
+    // runs its true decision tree: try the refresh endpoint first, then fall back to a
+    // saved-hash login. This is exactly the real-world "access token expired" case and
+    // also tells us whether the refresh endpoint works for developer-API tokens.
+    wyzeToken = 'EXPIRED_TEST_TOKEN';
+    localStorage.setItem('wyze_access_token', 'EXPIRED_TEST_TOKEN');
+    localStorage.setItem('wyze_token_issued_at', '0');
+
+    recoverAuth(function(err) {
+      if (err || !wyzeToken || wyzeToken === 'EXPIRED_TEST_TOKEN') {
+        fail++;
+        console.log('[SELFTEST] cycle ' + n + ': FAIL — recovery error: ' +
+          (err && err.message ? err.message : 'no token obtained'));
+        setTimeout(function() { iterate(n + 1); }, TEST_REAUTH_GAP_MS);
+        return;
+      }
+      // Got a token — prove it actually works.
+      verifySession(function(ok, detail) {
+        if (ok) {
+          pass++;
+          console.log('[SELFTEST] cycle ' + n + ': PASS ✅ — silently reconnected and ' +
+            'device list loaded (' + detail + '), no settings page needed.');
+        } else {
+          fail++;
+          console.log('[SELFTEST] cycle ' + n + ': FAIL ❌ — token obtained but call ' +
+            'failed (' + detail + ').');
+        }
+        setTimeout(function() { iterate(n + 1); }, TEST_REAUTH_GAP_MS);
+      });
+    });
+  }
+
+  iterate(1);
+}
+
 Pebble.addEventListener('ready', function(e) {
   console.log('JS Ready.');
   syncSettingsFromClayStorage();
+  if (TEST_REAUTH) {
+    // On relaunch this also proves the credential persisted across restarts before
+    // exercising the reconnect loop.
+    runReauthSelfTest();
+    return;
+  }
   sendAuthStatusToWatch(1);
   sendAuthProgressToWatch('Checking sign-in…');
   ensureAuth(function(err) {
@@ -1745,6 +1994,12 @@ Pebble.addEventListener('webviewclosed', function(event) {
     }
     sendAuthStatusToWatch(1);
     sendAuthProgressToWatch('Loading…');
+    if (TEST_REAUTH) {
+      // Just signed in — run the reconnect loop immediately so you can verify without
+      // relaunching the app.
+      runReauthSelfTest();
+      return;
+    }
     fetchDevices();
   });
 });
@@ -1807,6 +2062,12 @@ Pebble.addEventListener('appmessage', function(e) {
     });
   */
   } else if (d.AppReady) {
+    // While the self-test is driving auth, don't let the watch's startup ping kick off
+    // a competing auth/fetch — the test restores normal state when it finishes.
+    if (s_selftest_running) {
+      console.log('[SELFTEST] AppReady ignored during self-test.');
+      return;
+    }
     sendAuthStatusToWatch(1);
     if (wyzeToken) {
         fetchDevices();
