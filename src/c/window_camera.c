@@ -41,7 +41,7 @@ static void set_loading_percent(int percent) {
   if (percent > 100) percent = 100;
   if (percent < s_progress_percent) return;
   s_progress_percent = percent;
-  snprintf(s_loading_buf, sizeof(s_loading_buf), "Loading %d%%", s_progress_percent);
+  snprintf(s_loading_buf, sizeof(s_loading_buf), "%d%%", s_progress_percent);
   if (s_loading_layer) {
     text_layer_set_text(s_loading_layer, s_loading_buf);
   }
@@ -128,23 +128,33 @@ static void window_load(Window *window) {
   int text_y = img_y + 84;
 #endif
 
-  // Loading indicator
-  s_loading_layer = text_layer_create(GRect(5, text_y, bounds.size.w - 10, 24));
-  text_layer_set_text(s_loading_layer, "Loading 0%");
-  text_layer_set_font(s_loading_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18));
+  // Loading percent — large and centered over the image area (like TouchyWeather's
+  // radar percent), shown while the image downloads/transfers and cleared once the
+  // bitmap is ready. Transparent background so it sits over the (blank) image area.
+  int img_region_h = text_y - img_y;
+  int load_h = 26;
+  int load_y = img_y + (img_region_h - load_h) / 2;
+  s_loading_layer = text_layer_create(GRect(0, load_y, bounds.size.w, load_h));
+  text_layer_set_text(s_loading_layer, "0%");
+  text_layer_set_font(s_loading_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD));
   text_layer_set_text_alignment(s_loading_layer, GTextAlignmentCenter);
+  text_layer_set_background_color(s_loading_layer, GColorClear);
+  text_layer_set_text_color(s_loading_layer, GColorBlack);
   layer_add_child(window_layer, text_layer_get_layer(s_loading_layer));
 
-  // Event type (e.g., "Motion Detected")
+  // Event type (e.g., "Motion") — transparent so an empty layer can't paint a white
+  // box over the loading percent.
   s_event_type_layer = text_layer_create(GRect(5, text_y, bounds.size.w - 10, 24));
   text_layer_set_font(s_event_type_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD));
   text_layer_set_text_alignment(s_event_type_layer, GTextAlignmentCenter);
+  text_layer_set_background_color(s_event_type_layer, GColorClear);
   layer_add_child(window_layer, text_layer_get_layer(s_event_type_layer));
 
   // Event timestamp
   s_event_time_layer = text_layer_create(GRect(5, text_y + 22, bounds.size.w - 10, 20));
   text_layer_set_font(s_event_time_layer, fonts_get_system_font(FONT_KEY_GOTHIC_14));
   text_layer_set_text_alignment(s_event_time_layer, GTextAlignmentCenter);
+  text_layer_set_background_color(s_event_time_layer, GColorClear);
   layer_add_child(window_layer, text_layer_get_layer(s_event_time_layer));
 
 }
