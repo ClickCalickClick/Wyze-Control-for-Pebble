@@ -118,7 +118,7 @@ static void window_load(Window *window) {
     .select_click = menu_select_callback,
   });
 #ifdef PBL_COLOR
-  menu_layer_set_highlight_colors(s_menu_layer, WYZE_BLUE, GColorWhite);
+  menu_layer_set_highlight_colors(s_menu_layer, WYZE_GREEN, GColorWhite);
 #endif
   menu_layer_set_click_config_onto_window(s_menu_layer, window);
   layer_add_child(window_layer, menu_layer_get_layer(s_menu_layer));

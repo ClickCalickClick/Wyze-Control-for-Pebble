@@ -3,7 +3,8 @@
 
 #define MAX_DEVICES 50
 #define TITLE_BAR_HEIGHT PBL_IF_ROUND_ELSE(44, 20)
-#define WYZE_BLUE GColorVividCerulean
+// Wyze brand accent. Closest 6-bit Pebble palette match to Wyze's green (~#00C19A).
+#define WYZE_GREEN GColorJaegerGreen
 
 typedef struct {
   int id;

@@ -1259,13 +1259,16 @@
 	          
 	          var eventTs = event.event_ts || '';
 	          console.log('DEBUG: raw event_ts=' + eventTs);
-	          // Avoid toLocaleTimeString — may crash pypkjs
+	          // Avoid toLocaleTimeString — may crash pypkjs. Build "Mon DD · H:MM AM/PM"
+	          // manually (month abbreviation + day + time) in the phone's local timezone.
 	          var eventTime = '';
 	          if (eventTs) {
 	            try {
+	              var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 	              var d = new Date(parseInt(eventTs));
 	              var hh = d.getHours(), mm = d.getMinutes();
-	              eventTime = 'Last Event at ' + (hh > 12 ? hh - 12 : hh || 12) + ':' + (mm < 10 ? '0' : '') + mm + (hh >= 12 ? ' PM' : ' AM');
+	              var timeStr = (hh > 12 ? hh - 12 : hh || 12) + ':' + (mm < 10 ? '0' : '') + mm + (hh >= 12 ? ' PM' : ' AM');
+	              eventTime = MONTHS[d.getMonth()] + ' ' + d.getDate() + ' · ' + timeStr;
 	            } catch (e2) {
 	              eventTime = 'time err';
 	              console.log('DEBUG: Date error: ' + e2);
@@ -1617,13 +1620,17 @@
 	function sendImageChunk(data, chunkIndex, totalChunks, width, height, progressRequestId) {
 	  if (chunkIndex >= totalChunks) {
 	    console.log('All image chunks sent');
-	    emitCameraProgress(progressRequestId, CAM_PROGRESS_TRANSFER_END, true);
 	    return;
 	  }
 	  var start = chunkIndex * 1500;
 	  var end = Math.min(start + 1500, data.length);
 	  var chunk = Array.prototype.slice.call(data, start, end);
-	  
+	
+	  // The transfer-phase percent is now derived on the watch from the chunks it has
+	  // actually received (CameraChunkIndex/Total), the same approach TouchyWeather uses
+	  // for its radar image. Each chunk message is the progress signal, so we no longer
+	  // send a separate CameraProgress message during transfer (one less message to drop
+	  // and the bar can't run ahead of the data that has truly landed on the watch).
 	  var msg = {
 	    "CameraChunkIndex": chunkIndex,
 	    "CameraChunkTotal": totalChunks,
@@ -1631,9 +1638,8 @@
 	    "CameraWidth": width,
 	    "CameraHeight": height
 	  };
-	  
+	
 	  Pebble.sendAppMessage(msg, function() {
-	    emitCameraStageProgress(progressRequestId, CAM_PROGRESS_PROCESS_END, CAM_PROGRESS_TRANSFER_END, (chunkIndex + 1) / totalChunks, false);
 	    setTimeout(function() { sendImageChunk(data, chunkIndex + 1, totalChunks, width, height, progressRequestId); }, 100);
 	  }, function() {
 	    setTimeout(function() { sendImageChunk(data, chunkIndex, totalChunks, width, height, progressRequestId); }, 1500);

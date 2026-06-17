@@ -247,6 +247,13 @@ void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data
   }
   s_chunks_received++;
 
+  // Transfer-phase percent, derived from chunks actually received on the watch
+  // (TouchyWeather radar method). Mapped into the final band so the earlier
+  // phone-side phases (download/decode, up to ~85%) still show through.
+  if (s_chunks_total > 0 && s_chunks_received < s_chunks_total) {
+    set_loading_percent(85 + (15 * s_chunks_received) / s_chunks_total);
+  }
+
   // Final chunk: create GBitmap and display
   if (s_chunks_received >= s_chunks_total) {
     set_loading_percent(100);
@@ -306,6 +313,11 @@ void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data
     memcpy(&s_bw_img_buffer[offset], data, copy_len);
   }
   s_bw_chunks_received++;
+
+  // Transfer-phase percent from chunks received on the watch (TouchyWeather method).
+  if (s_bw_chunks_total > 0 && s_bw_chunks_received < s_bw_chunks_total) {
+    set_loading_percent(85 + (15 * s_bw_chunks_received) / s_bw_chunks_total);
+  }
 
   // Final chunk: create GBitmap and display
   if (s_bw_chunks_received >= s_bw_chunks_total) {

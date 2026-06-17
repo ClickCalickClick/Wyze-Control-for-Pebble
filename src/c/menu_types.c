@@ -147,7 +147,7 @@ static void window_load(Window *window) {
     .select_click = menu_select_callback,
   });
 #ifdef PBL_COLOR
-  menu_layer_set_highlight_colors(s_menu_layer, WYZE_BLUE, GColorWhite);
+  menu_layer_set_highlight_colors(s_menu_layer, WYZE_GREEN, GColorWhite);
 #endif
   // Use custom click config so we can add long-press SELECT for refresh
   window_set_click_config_provider(window, click_config_provider);

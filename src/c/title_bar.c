@@ -12,7 +12,7 @@ TextLayer *setup_title_bar(Window *window, GRect bounds) {
   text_layer_set_text(title, PBL_IF_ROUND_ELSE("\nWyze Control", "Wyze Control"));
   text_layer_set_font(title, fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD));
   text_layer_set_text_alignment(title, GTextAlignmentCenter);
-  text_layer_set_background_color(title, PBL_IF_COLOR_ELSE(WYZE_BLUE, GColorBlack));
+  text_layer_set_background_color(title, PBL_IF_COLOR_ELSE(WYZE_GREEN, GColorBlack));
   text_layer_set_text_color(title, GColorWhite);
   layer_add_child(window_get_root_layer(window), text_layer_get_layer(title));
   return title;

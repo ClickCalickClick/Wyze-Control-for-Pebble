@@ -1435,7 +1435,7 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .note.gnu.build-id
                 0x00000084       0x24 linker stubs
 
-.text           0x000000a8     0x423c
+.text           0x000000a8     0x426c
  *(.text)
  .text          0x000000a8       0x14 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
  *(.text.*)
@@ -1602,828 +1602,828 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
                 0x000020c0        0x4 src/c/window_camera.c.57.o
                 0x000020c0                window_camera_receive_progress
  .text.window_camera_receive_chunk
-                0x000020c4      0x284 src/c/window_camera.c.57.o
+                0x000020c4      0x2b4 src/c/window_camera.c.57.o
                 0x000020c4                window_camera_receive_chunk
  .text.window_camera_push
-                0x00002348       0x9c src/c/window_camera.c.57.o
-                0x00002348                window_camera_push
+                0x00002378       0x9c src/c/window_camera.c.57.o
+                0x00002378                window_camera_push
  .text.window_unload
-                0x000023e4       0x4c src/c/window_garage.c.57.o
+                0x00002414       0x4c src/c/window_garage.c.57.o
  .text.window_load
-                0x00002430      0x15c src/c/window_garage.c.57.o
+                0x00002460      0x15c src/c/window_garage.c.57.o
  .text.click_config_provider
-                0x0000258c       0x10 src/c/window_garage.c.57.o
+                0x000025bc       0x10 src/c/window_garage.c.57.o
  .text.select_handler
-                0x0000259c       0x54 src/c/window_garage.c.57.o
+                0x000025cc       0x54 src/c/window_garage.c.57.o
  .text.window_appear
-                0x000025f0       0x84 src/c/window_garage.c.57.o
+                0x00002620       0x84 src/c/window_garage.c.57.o
  .text.window_garage_refresh
-                0x00002674       0x9c src/c/window_garage.c.57.o
-                0x00002674                window_garage_refresh
+                0x000026a4       0x9c src/c/window_garage.c.57.o
+                0x000026a4                window_garage_refresh
  .text.window_garage_receive_chunk
-                0x00002710        0x2 src/c/window_garage.c.57.o
-                0x00002710                window_garage_receive_chunk
+                0x00002740        0x2 src/c/window_garage.c.57.o
+                0x00002740                window_garage_receive_chunk
  .text.window_garage_receive_event
-                0x00002712        0x2 src/c/window_garage.c.57.o
-                0x00002712                window_garage_receive_event
+                0x00002742        0x2 src/c/window_garage.c.57.o
+                0x00002742                window_garage_receive_event
  .text.window_garage_receive_progress
-                0x00002714        0x2 src/c/window_garage.c.57.o
-                0x00002714                window_garage_receive_progress
- *fill*         0x00002716        0x2 
+                0x00002744        0x2 src/c/window_garage.c.57.o
+                0x00002744                window_garage_receive_progress
+ *fill*         0x00002746        0x2 
  .text.window_garage_push
-                0x00002718       0x60 src/c/window_garage.c.57.o
-                0x00002718                window_garage_push
+                0x00002748       0x60 src/c/window_garage.c.57.o
+                0x00002748                window_garage_push
  .text.menu_get_num_sections_callback
-                0x00002778        0x4 src/c/window_picker.c.57.o
+                0x000027a8        0x4 src/c/window_picker.c.57.o
  .text.menu_get_num_rows_callback
-                0x0000277c        0xc src/c/window_picker.c.57.o
+                0x000027ac        0xc src/c/window_picker.c.57.o
  .text.window_unload
-                0x00002788       0x38 src/c/window_picker.c.57.o
+                0x000027b8       0x38 src/c/window_picker.c.57.o
  .text.window_load
-                0x000027c0       0xd0 src/c/window_picker.c.57.o
+                0x000027f0       0xd0 src/c/window_picker.c.57.o
  .text.menu_select_callback
-                0x00002890       0x34 src/c/window_picker.c.57.o
+                0x000028c0       0x34 src/c/window_picker.c.57.o
  .text.menu_draw_row_callback
-                0x000028c4       0x2c src/c/window_picker.c.57.o
+                0x000028f4       0x2c src/c/window_picker.c.57.o
  .text.window_picker_push
-                0x000028f0       0x7c src/c/window_picker.c.57.o
-                0x000028f0                window_picker_push
+                0x00002920       0x7c src/c/window_picker.c.57.o
+                0x00002920                window_picker_push
  .text.window_unload
-                0x0000296c       0x58 src/c/window_scale.c.57.o
+                0x0000299c       0x58 src/c/window_scale.c.57.o
  .text.window_load
-                0x000029c4      0x184 src/c/window_scale.c.57.o
+                0x000029f4      0x184 src/c/window_scale.c.57.o
  .text.update_ui
-                0x00002b48       0x9c src/c/window_scale.c.57.o
+                0x00002b78       0x9c src/c/window_scale.c.57.o
  .text.window_appear
-                0x00002be4       0x38 src/c/window_scale.c.57.o
+                0x00002c14       0x38 src/c/window_scale.c.57.o
  .text.window_scale_refresh
-                0x00002c1c       0x14 src/c/window_scale.c.57.o
-                0x00002c1c                window_scale_refresh
+                0x00002c4c       0x14 src/c/window_scale.c.57.o
+                0x00002c4c                window_scale_refresh
  .text.window_scale_push
-                0x00002c30       0x7c src/c/window_scale.c.57.o
-                0x00002c30                window_scale_push
+                0x00002c60       0x7c src/c/window_scale.c.57.o
+                0x00002c60                window_scale_push
  .text.update_ui
-                0x00002cac      0x130 src/c/window_thermostat.c.57.o
+                0x00002cdc      0x130 src/c/window_thermostat.c.57.o
  .text.window_unload
-                0x00002ddc       0x68 src/c/window_thermostat.c.57.o
+                0x00002e0c       0x68 src/c/window_thermostat.c.57.o
  .text.request_status
-                0x00002e44       0x48 src/c/window_thermostat.c.57.o
+                0x00002e74       0x48 src/c/window_thermostat.c.57.o
  .text.window_appear
-                0x00002e8c       0xb4 src/c/window_thermostat.c.57.o
+                0x00002ebc       0xb4 src/c/window_thermostat.c.57.o
  .text.long_select_handler
-                0x00002f40       0x20 src/c/window_thermostat.c.57.o
+                0x00002f70       0x20 src/c/window_thermostat.c.57.o
  .text.send_thermo_action
-                0x00002f60       0x70 src/c/window_thermostat.c.57.o
+                0x00002f90       0x70 src/c/window_thermostat.c.57.o
  .text.window_load
-                0x00002fd0      0x1f0 src/c/window_thermostat.c.57.o
+                0x00003000      0x1f0 src/c/window_thermostat.c.57.o
  .text.click_config_provider
-                0x000031c0       0x5c src/c/window_thermostat.c.57.o
+                0x000031f0       0x5c src/c/window_thermostat.c.57.o
  .text.mode_index
-                0x0000321c       0x64 src/c/window_thermostat.c.57.o
+                0x0000324c       0x64 src/c/window_thermostat.c.57.o
  .text.select_handler
-                0x00003280       0x68 src/c/window_thermostat.c.57.o
+                0x000032b0       0x68 src/c/window_thermostat.c.57.o
  .text.up_handler
-                0x000032e8       0x78 src/c/window_thermostat.c.57.o
+                0x00003318       0x78 src/c/window_thermostat.c.57.o
  .text.down_handler
-                0x00003360       0x78 src/c/window_thermostat.c.57.o
+                0x00003390       0x78 src/c/window_thermostat.c.57.o
  .text.window_thermostat_refresh
-                0x000033d8       0x44 src/c/window_thermostat.c.57.o
-                0x000033d8                window_thermostat_refresh
+                0x00003408       0x44 src/c/window_thermostat.c.57.o
+                0x00003408                window_thermostat_refresh
  .text.window_thermostat_push
-                0x0000341c       0x6c src/c/window_thermostat.c.57.o
-                0x0000341c                window_thermostat_push
+                0x0000344c       0x6c src/c/window_thermostat.c.57.o
+                0x0000344c                window_thermostat_push
  .text.window_unload
-                0x00003488       0x58 src/c/window_vacuum.c.57.o
+                0x000034b8       0x58 src/c/window_vacuum.c.57.o
  .text.request_status
-                0x000034e0       0x48 src/c/window_vacuum.c.57.o
+                0x00003510       0x48 src/c/window_vacuum.c.57.o
  .text.long_select_handler
-                0x00003528       0x20 src/c/window_vacuum.c.57.o
+                0x00003558       0x20 src/c/window_vacuum.c.57.o
  .text.send_action
-                0x00003548       0x5c src/c/window_vacuum.c.57.o
+                0x00003578       0x5c src/c/window_vacuum.c.57.o
  .text.down_handler
-                0x000035a4       0x24 src/c/window_vacuum.c.57.o
+                0x000035d4       0x24 src/c/window_vacuum.c.57.o
  .text.select_handler
-                0x000035c8       0x24 src/c/window_vacuum.c.57.o
+                0x000035f8       0x24 src/c/window_vacuum.c.57.o
  .text.up_handler
-                0x000035ec       0x24 src/c/window_vacuum.c.57.o
+                0x0000361c       0x24 src/c/window_vacuum.c.57.o
  .text.window_load
-                0x00003610      0x1a0 src/c/window_vacuum.c.57.o
+                0x00003640      0x1a0 src/c/window_vacuum.c.57.o
  .text.click_config_provider
-                0x000037b0       0x44 src/c/window_vacuum.c.57.o
+                0x000037e0       0x44 src/c/window_vacuum.c.57.o
  .text.update_ui
-                0x000037f4       0x80 src/c/window_vacuum.c.57.o
+                0x00003824       0x80 src/c/window_vacuum.c.57.o
  .text.window_appear
-                0x00003874       0x80 src/c/window_vacuum.c.57.o
+                0x000038a4       0x80 src/c/window_vacuum.c.57.o
  .text.window_vacuum_refresh
-                0x000038f4       0x14 src/c/window_vacuum.c.57.o
-                0x000038f4                window_vacuum_refresh
+                0x00003924       0x14 src/c/window_vacuum.c.57.o
+                0x00003924                window_vacuum_refresh
  .text.window_vacuum_push
-                0x00003908       0x6c src/c/window_vacuum.c.57.o
-                0x00003908                window_vacuum_push
+                0x00003938       0x6c src/c/window_vacuum.c.57.o
+                0x00003938                window_vacuum_push
  .text.app_event_loop
-                0x00003974        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003974                app_event_loop
- .text.app_log  0x00003980        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003980                app_log
- .text.app_message_open
-                0x0000398c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x0000398c                app_message_open
- .text.app_timer_cancel
-                0x00003998        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003998                app_timer_cancel
- .text.app_timer_register
                 0x000039a4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039a4                app_timer_register
- .text.bitmap_layer_create
-                0x000039b0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039b0                bitmap_layer_create
- .text.bitmap_layer_destroy
+                0x000039a4                app_event_loop
+ .text.app_log  0x000039b0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x000039b0                app_log
+ .text.app_message_open
                 0x000039bc        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039bc                bitmap_layer_destroy
- .text.bitmap_layer_get_layer
+                0x000039bc                app_message_open
+ .text.app_timer_cancel
                 0x000039c8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039c8                bitmap_layer_get_layer
- .text.bitmap_layer_set_alignment
+                0x000039c8                app_timer_cancel
+ .text.app_timer_register
                 0x000039d4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039d4                bitmap_layer_set_alignment
- .text.bitmap_layer_set_bitmap
+                0x000039d4                app_timer_register
+ .text.bitmap_layer_create
                 0x000039e0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039e0                bitmap_layer_set_bitmap
- .text.bitmap_layer_set_compositing_mode
+                0x000039e0                bitmap_layer_create
+ .text.bitmap_layer_destroy
                 0x000039ec        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039ec                bitmap_layer_set_compositing_mode
- .text.dict_find
+                0x000039ec                bitmap_layer_destroy
+ .text.bitmap_layer_get_layer
                 0x000039f8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x000039f8                dict_find
- .text.dict_write_int32
+                0x000039f8                bitmap_layer_get_layer
+ .text.bitmap_layer_set_alignment
                 0x00003a04        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a04                dict_write_int32
- .text.dict_write_uint8
+                0x00003a04                bitmap_layer_set_alignment
+ .text.bitmap_layer_set_bitmap
                 0x00003a10        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a10                dict_write_uint8
- .text.fonts_get_system_font
+                0x00003a10                bitmap_layer_set_bitmap
+ .text.bitmap_layer_set_compositing_mode
                 0x00003a1c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a1c                fonts_get_system_font
- .text.free     0x00003a28        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a28                free
- .text.gbitmap_destroy
+                0x00003a1c                bitmap_layer_set_compositing_mode
+ .text.dict_find
+                0x00003a28        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003a28                dict_find
+ .text.dict_write_int32
                 0x00003a34        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a34                gbitmap_destroy
- .text.layer_add_child
+                0x00003a34                dict_write_int32
+ .text.dict_write_uint8
                 0x00003a40        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a40                layer_add_child
- .text.layer_get_bounds
+                0x00003a40                dict_write_uint8
+ .text.fonts_get_system_font
                 0x00003a4c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a4c                layer_get_bounds
+                0x00003a4c                fonts_get_system_font
+ .text.free     0x00003a58        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003a58                free
+ .text.gbitmap_destroy
+                0x00003a64        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003a64                gbitmap_destroy
+ .text.layer_add_child
+                0x00003a70        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003a70                layer_add_child
+ .text.layer_get_bounds
+                0x00003a7c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003a7c                layer_get_bounds
  .text.layer_mark_dirty
-                0x00003a58        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a58                layer_mark_dirty
- .text.malloc   0x00003a64        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a64                malloc
- .text.memcpy   0x00003a70        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a70                memcpy
- .text.memset   0x00003a7c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a7c                memset
- .text.menu_cell_basic_draw
                 0x00003a88        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a88                menu_cell_basic_draw
- .text.menu_layer_destroy
-                0x00003a94        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003a94                menu_layer_destroy
- .text.menu_layer_get_layer
-                0x00003aa0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003aa0                menu_layer_get_layer
- .text.menu_layer_get_selected_index
-                0x00003aac        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003aac                menu_layer_get_selected_index
- .text.menu_layer_reload_data
+                0x00003a88                layer_mark_dirty
+ .text.malloc   0x00003a94        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003a94                malloc
+ .text.memcpy   0x00003aa0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003aa0                memcpy
+ .text.memset   0x00003aac        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003aac                memset
+ .text.menu_cell_basic_draw
                 0x00003ab8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003ab8                menu_layer_reload_data
- .text.menu_layer_set_click_config_onto_window
+                0x00003ab8                menu_cell_basic_draw
+ .text.menu_layer_destroy
                 0x00003ac4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003ac4                menu_layer_set_click_config_onto_window
- .text.menu_layer_set_selected_next
+                0x00003ac4                menu_layer_destroy
+ .text.menu_layer_get_layer
                 0x00003ad0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003ad0                menu_layer_set_selected_next
- .text.snprintf
+                0x00003ad0                menu_layer_get_layer
+ .text.menu_layer_get_selected_index
                 0x00003adc        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003adc                snprintf
- .text.strcmp   0x00003ae8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003ae8                strcmp
- .text.strcpy   0x00003af4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003af4                strcpy
- .text.strncpy  0x00003b00        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b00                strncpy
- .text.vibes_short_pulse
+                0x00003adc                menu_layer_get_selected_index
+ .text.menu_layer_reload_data
+                0x00003ae8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003ae8                menu_layer_reload_data
+ .text.menu_layer_set_click_config_onto_window
+                0x00003af4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003af4                menu_layer_set_click_config_onto_window
+ .text.menu_layer_set_selected_next
+                0x00003b00        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003b00                menu_layer_set_selected_next
+ .text.snprintf
                 0x00003b0c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b0c                vibes_short_pulse
- .text.window_create
-                0x00003b18        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b18                window_create
- .text.window_destroy
-                0x00003b24        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b24                window_destroy
- .text.window_get_root_layer
-                0x00003b30        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b30                window_get_root_layer
- .text.window_set_click_config_provider
+                0x00003b0c                snprintf
+ .text.strcmp   0x00003b18        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003b18                strcmp
+ .text.strcpy   0x00003b24        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003b24                strcpy
+ .text.strncpy  0x00003b30        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003b30                strncpy
+ .text.vibes_short_pulse
                 0x00003b3c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b3c                window_set_click_config_provider
- .text.window_set_window_handlers
+                0x00003b3c                vibes_short_pulse
+ .text.window_create
                 0x00003b48        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b48                window_set_window_handlers
- .text.window_stack_pop
+                0x00003b48                window_create
+ .text.window_destroy
                 0x00003b54        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b54                window_stack_pop
- .text.window_stack_push
+                0x00003b54                window_destroy
+ .text.window_get_root_layer
                 0x00003b60        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b60                window_stack_push
- .text.app_message_inbox_size_maximum
+                0x00003b60                window_get_root_layer
+ .text.window_set_click_config_provider
                 0x00003b6c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b6c                app_message_inbox_size_maximum
- .text.app_message_outbox_begin
+                0x00003b6c                window_set_click_config_provider
+ .text.window_set_window_handlers
                 0x00003b78        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b78                app_message_outbox_begin
- .text.app_message_outbox_send
+                0x00003b78                window_set_window_handlers
+ .text.window_stack_pop
                 0x00003b84        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b84                app_message_outbox_send
- .text.app_message_register_inbox_dropped
+                0x00003b84                window_stack_pop
+ .text.window_stack_push
                 0x00003b90        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b90                app_message_register_inbox_dropped
- .text.app_message_register_inbox_received
+                0x00003b90                window_stack_push
+ .text.app_message_inbox_size_maximum
                 0x00003b9c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003b9c                app_message_register_inbox_received
- .text.window_long_click_subscribe
+                0x00003b9c                app_message_inbox_size_maximum
+ .text.app_message_outbox_begin
                 0x00003ba8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003ba8                window_long_click_subscribe
- .text.window_single_click_subscribe
+                0x00003ba8                app_message_outbox_begin
+ .text.app_message_outbox_send
                 0x00003bb4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003bb4                window_single_click_subscribe
- .text.window_single_repeating_click_subscribe
+                0x00003bb4                app_message_outbox_send
+ .text.app_message_register_inbox_dropped
                 0x00003bc0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003bc0                window_single_repeating_click_subscribe
- .text.gbitmap_create_blank
+                0x00003bc0                app_message_register_inbox_dropped
+ .text.app_message_register_inbox_received
                 0x00003bcc        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003bcc                gbitmap_create_blank
- .text.gbitmap_get_bytes_per_row
+                0x00003bcc                app_message_register_inbox_received
+ .text.window_long_click_subscribe
                 0x00003bd8        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003bd8                gbitmap_get_bytes_per_row
- .text.gbitmap_get_data
+                0x00003bd8                window_long_click_subscribe
+ .text.window_single_click_subscribe
                 0x00003be4        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003be4                gbitmap_get_data
- .text.menu_layer_create
+                0x00003be4                window_single_click_subscribe
+ .text.window_single_repeating_click_subscribe
                 0x00003bf0        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003bf0                menu_layer_create
- .text.text_layer_create
+                0x00003bf0                window_single_repeating_click_subscribe
+ .text.gbitmap_create_blank
                 0x00003bfc        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003bfc                text_layer_create
- .text.text_layer_destroy
+                0x00003bfc                gbitmap_create_blank
+ .text.gbitmap_get_bytes_per_row
                 0x00003c08        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c08                text_layer_destroy
- .text.text_layer_get_layer
+                0x00003c08                gbitmap_get_bytes_per_row
+ .text.gbitmap_get_data
                 0x00003c14        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c14                text_layer_get_layer
- .text.text_layer_set_background_color
+                0x00003c14                gbitmap_get_data
+ .text.menu_layer_create
                 0x00003c20        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c20                text_layer_set_background_color
- .text.text_layer_set_font
+                0x00003c20                menu_layer_create
+ .text.text_layer_create
                 0x00003c2c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c2c                text_layer_set_font
- .text.text_layer_set_overflow_mode
+                0x00003c2c                text_layer_create
+ .text.text_layer_destroy
                 0x00003c38        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c38                text_layer_set_overflow_mode
- .text.text_layer_set_text
+                0x00003c38                text_layer_destroy
+ .text.text_layer_get_layer
                 0x00003c44        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c44                text_layer_set_text
- .text.text_layer_set_text_alignment
+                0x00003c44                text_layer_get_layer
+ .text.text_layer_set_background_color
                 0x00003c50        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c50                text_layer_set_text_alignment
- .text.text_layer_set_text_color
+                0x00003c50                text_layer_set_background_color
+ .text.text_layer_set_font
                 0x00003c5c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c5c                text_layer_set_text_color
- .text.menu_layer_set_callbacks
+                0x00003c5c                text_layer_set_font
+ .text.text_layer_set_overflow_mode
                 0x00003c68        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
-                0x00003c68                menu_layer_set_callbacks
+                0x00003c68                text_layer_set_overflow_mode
+ .text.text_layer_set_text
+                0x00003c74        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003c74                text_layer_set_text
+ .text.text_layer_set_text_alignment
+                0x00003c80        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003c80                text_layer_set_text_alignment
+ .text.text_layer_set_text_color
+                0x00003c8c        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003c8c                text_layer_set_text_color
+ .text.menu_layer_set_callbacks
+                0x00003c98        0xc /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+                0x00003c98                menu_layer_set_callbacks
  *(.rodata)
  *(.rodata*)
  .rodata.in_dropped_handler.str1.1
-                0x00003c74      0x62f src/c/WyzeControl.c.57.o
+                0x00003ca4      0x62f src/c/WyzeControl.c.57.o
                                  0x2e (size before relaxing)
  .rodata.in_recv_handler.str1.1
-                0x000042a3       0x87 src/c/WyzeControl.c.57.o
+                0x000042d3       0x87 src/c/WyzeControl.c.57.o
  .rodata.menu_draw_row_callback.str1.1
-                0x000042a3       0x5b src/c/menu_devices.c.57.o
+                0x000042d3       0x5b src/c/menu_devices.c.57.o
  .rodata.menu_select_callback.str1.1
-                0x000042a3       0x11 src/c/menu_light_actions.c.57.o
+                0x000042d3       0x11 src/c/menu_light_actions.c.57.o
  .rodata.menu_draw_row_callback.str1.1
-                0x000042a3       0x1c src/c/menu_light_actions.c.57.o
+                0x000042d3       0x1c src/c/menu_light_actions.c.57.o
  .rodata.str1.1
-                0x000042a3       0x3a src/c/menu_light_actions.c.57.o
- *fill*         0x000042a3        0x1 
+                0x000042d3       0x3a src/c/menu_light_actions.c.57.o
+ *fill*         0x000042d3        0x1 
  .rodata.s_brightness_values
-                0x000042a4       0x14 src/c/menu_light_actions.c.57.o
+                0x000042d4       0x14 src/c/menu_light_actions.c.57.o
  .rodata.window_load.str1.1
-                0x000042b8       0x1b src/c/menu_shortcuts.c.57.o
+                0x000042e8       0x1b src/c/menu_shortcuts.c.57.o
  .rodata.confirm_timer_callback.str1.1
-                0x000042b8        0x1 src/c/menu_shortcuts.c.57.o
+                0x000042e8        0x1 src/c/menu_shortcuts.c.57.o
  .rodata.menu_select_callback.str1.1
-                0x000042b8        0xb src/c/menu_shortcuts.c.57.o
+                0x000042e8        0xb src/c/menu_shortcuts.c.57.o
  .rodata.menu_draw_row_callback.str1.1
-                0x000042b8       0x2e src/c/menu_shortcuts.c.57.o
+                0x000042e8       0x2e src/c/menu_shortcuts.c.57.o
  .rodata.menu_draw_row_callback.str1.1
-                0x000042b8       0x61 src/c/menu_types.c.57.o
+                0x000042e8       0x61 src/c/menu_types.c.57.o
  .rodata.s_type_indices
-                0x000042b8       0x2c src/c/menu_types.c.57.o
+                0x000042e8       0x2c src/c/menu_types.c.57.o
  .rodata.str1.1
-                0x000042e4       0x5f src/c/menu_types.c.57.o
+                0x00004314       0x5f src/c/menu_types.c.57.o
  .rodata.setup_title_bar.str1.1
-                0x000042e4       0x28 src/c/title_bar.c.57.o
+                0x00004314       0x28 src/c/title_bar.c.57.o
  .rodata.update_ui.str1.1
-                0x000042e4       0x73 src/c/window_actions.c.57.o
+                0x00004314       0x73 src/c/window_actions.c.57.o
  .rodata.select_click_handler.str1.1
-                0x000042e4       0x38 src/c/window_actions.c.57.o
+                0x00004314       0x38 src/c/window_actions.c.57.o
  .rodata.set_loading_percent.str1.1
-                0x000042e4        0xd src/c/window_camera.c.57.o
+                0x00004314        0xd src/c/window_camera.c.57.o
  .rodata.window_appear.str1.1
-                0x000042e4       0x52 src/c/window_camera.c.57.o
+                0x00004314       0x52 src/c/window_camera.c.57.o
  .rodata.window_load.str1.1
-                0x000042e4       0x66 src/c/window_camera.c.57.o
+                0x00004314       0x66 src/c/window_camera.c.57.o
  .rodata.window_camera_receive_event.str1.1
-                0x000042e4       0x25 src/c/window_camera.c.57.o
+                0x00004314       0x25 src/c/window_camera.c.57.o
  .rodata.window_camera_receive_chunk.str1.1
-                0x000042e4       0xe1 src/c/window_camera.c.57.o
+                0x00004314       0xe1 src/c/window_camera.c.57.o
  .rodata.window_camera_push.str1.1
-                0x000042e4       0x18 src/c/window_camera.c.57.o
+                0x00004314       0x18 src/c/window_camera.c.57.o
  .rodata.window_load.str1.1
-                0x000042e4       0x60 src/c/window_garage.c.57.o
+                0x00004314       0x60 src/c/window_garage.c.57.o
  .rodata.select_handler.str1.1
-                0x000042e4        0xb src/c/window_garage.c.57.o
+                0x00004314        0xb src/c/window_garage.c.57.o
  .rodata.window_appear.str1.1
-                0x000042e4       0x14 src/c/window_garage.c.57.o
+                0x00004314       0x14 src/c/window_garage.c.57.o
  .rodata.window_load.str1.1
-                0x000042e4       0x57 src/c/window_scale.c.57.o
+                0x00004314       0x57 src/c/window_scale.c.57.o
  .rodata.update_ui.str1.1
-                0x000042e4       0x27 src/c/window_scale.c.57.o
+                0x00004314       0x27 src/c/window_scale.c.57.o
  .rodata.update_ui.str1.1
-                0x000042e4       0x38 src/c/window_thermostat.c.57.o
+                0x00004314       0x38 src/c/window_thermostat.c.57.o
  .rodata.window_appear.str1.1
-                0x000042e4       0x1d src/c/window_thermostat.c.57.o
+                0x00004314       0x1d src/c/window_thermostat.c.57.o
  .rodata.long_select_handler.str1.1
-                0x000042e4        0xe src/c/window_thermostat.c.57.o
+                0x00004314        0xe src/c/window_thermostat.c.57.o
  .rodata.window_load.str1.1
-                0x000042e4       0x7d src/c/window_thermostat.c.57.o
+                0x00004314       0x7d src/c/window_thermostat.c.57.o
  .rodata.mode_index.str1.1
-                0x000042e4       0x13 src/c/window_thermostat.c.57.o
+                0x00004314       0x13 src/c/window_thermostat.c.57.o
  .rodata.select_handler.str1.1
-                0x000042e4       0x11 src/c/window_thermostat.c.57.o
+                0x00004314       0x11 src/c/window_thermostat.c.57.o
  .rodata.long_select_handler.str1.1
-                0x000042e4        0xe src/c/window_vacuum.c.57.o
+                0x00004314        0xe src/c/window_vacuum.c.57.o
  .rodata.down_handler.str1.1
-                0x000042e4        0xa src/c/window_vacuum.c.57.o
+                0x00004314        0xa src/c/window_vacuum.c.57.o
  .rodata.select_handler.str1.1
-                0x000042e4        0xb src/c/window_vacuum.c.57.o
+                0x00004314        0xb src/c/window_vacuum.c.57.o
  .rodata.up_handler.str1.1
-                0x000042e4        0xb src/c/window_vacuum.c.57.o
+                0x00004314        0xb src/c/window_vacuum.c.57.o
  .rodata.window_load.str1.1
-                0x000042e4       0x62 src/c/window_vacuum.c.57.o
+                0x00004314       0x62 src/c/window_vacuum.c.57.o
  .rodata.update_ui.str1.1
-                0x000042e4       0x1a src/c/window_vacuum.c.57.o
+                0x00004314       0x1a src/c/window_vacuum.c.57.o
  .rodata.window_appear.str1.1
-                0x000042e4       0x1d src/c/window_vacuum.c.57.o
+                0x00004314       0x1d src/c/window_vacuum.c.57.o
 
-.glue_7         0x000042e4        0x0
- .glue_7        0x000042e4        0x0 linker stubs
+.glue_7         0x00004314        0x0
+ .glue_7        0x00004314        0x0 linker stubs
 
-.glue_7t        0x000042e4        0x0
- .glue_7t       0x000042e4        0x0 linker stubs
+.glue_7t        0x00004314        0x0
+ .glue_7t       0x00004314        0x0 linker stubs
 
-.vfp11_veneer   0x000042e4        0x0
- .vfp11_veneer  0x000042e4        0x0 linker stubs
+.vfp11_veneer   0x00004314        0x0
+ .vfp11_veneer  0x00004314        0x0 linker stubs
 
-.v4_bx          0x000042e4        0x0
- .v4_bx         0x000042e4        0x0 linker stubs
+.v4_bx          0x00004314        0x0
+ .v4_bx         0x00004314        0x0 linker stubs
 
-.init           0x000042e4        0x4
- .init          0x000042e4        0x4 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
-                0x000042e4                _init
+.init           0x00004314        0x4
+ .init          0x00004314        0x4 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
+                0x00004314                _init
 
-.fini           0x000042e8        0x4
- .fini          0x000042e8        0x4 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
-                0x000042e8                _fini
+.fini           0x00004318        0x4
+ .fini          0x00004318        0x4 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
+                0x00004318                _fini
 
-.iplt           0x000042ec        0x0
- .iplt          0x000042ec        0x0 src/c/WyzeControl.c.57.o
+.iplt           0x0000431c        0x0
+ .iplt          0x0000431c        0x0 src/c/WyzeControl.c.57.o
 
-.rel.dyn        0x000042ec        0x0
- .rel.iplt      0x000042ec        0x0 src/c/WyzeControl.c.57.o
- .rel.got       0x000042ec        0x0 src/c/WyzeControl.c.57.o
+.rel.dyn        0x0000431c        0x0
+ .rel.iplt      0x0000431c        0x0 src/c/WyzeControl.c.57.o
+ .rel.got       0x0000431c        0x0 src/c/WyzeControl.c.57.o
 
-.data           0x000042ec      0x150
+.data           0x0000431c      0x150
  *(.data)
- .data          0x000042ec        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
- .data          0x000042ec        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o
- .data          0x000042ec        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
- .data          0x000042ec        0x0 src/c/WyzeControl.c.57.o
- .data          0x000042ec        0x0 src/c/menu_devices.c.57.o
- .data          0x000042ec        0x0 src/c/menu_light_actions.c.57.o
- .data          0x000042ec        0x0 src/c/menu_shortcuts.c.57.o
- .data          0x000042ec        0x0 src/c/menu_types.c.57.o
- .data          0x000042ec        0x0 src/c/title_bar.c.57.o
- .data          0x000042ec        0x0 src/c/window_actions.c.57.o
- .data          0x000042ec        0x0 src/c/window_camera.c.57.o
- .data          0x000042ec        0x0 src/c/window_garage.c.57.o
- .data          0x000042ec        0x0 src/c/window_picker.c.57.o
- .data          0x000042ec        0x0 src/c/window_scale.c.57.o
- .data          0x000042ec       0x10 src/c/window_thermostat.c.57.o
- .data          0x000042fc        0x0 src/c/window_vacuum.c.57.o
- .data          0x000042fc        0x0 aplite/appinfo.auto.c.57.o
- .data          0x000042fc        0x0 aplite/src/resource_ids.auto.c.57.o
- .data          0x000042fc        0x0 src/message_keys.auto.c.57.o
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-atexit.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-exit.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-findfp.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-impure.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-init.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fini.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-lock.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-__atexit.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-__call_atexit.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-mallocr.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-mlock.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fwalk.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fclose.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fflush.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-stdio.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-closer.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-reent.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-lseekr.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-readr.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-sbrkr.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-writer.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-sysconf.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-freer.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-errno.o)
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtend.o
- .data          0x000042fc        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtn.o
+ .data          0x0000431c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crti.o
+ .data          0x0000431c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtbegin.o
+ .data          0x0000431c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/crt0.o
+ .data          0x0000431c        0x0 src/c/WyzeControl.c.57.o
+ .data          0x0000431c        0x0 src/c/menu_devices.c.57.o
+ .data          0x0000431c        0x0 src/c/menu_light_actions.c.57.o
+ .data          0x0000431c        0x0 src/c/menu_shortcuts.c.57.o
+ .data          0x0000431c        0x0 src/c/menu_types.c.57.o
+ .data          0x0000431c        0x0 src/c/title_bar.c.57.o
+ .data          0x0000431c        0x0 src/c/window_actions.c.57.o
+ .data          0x0000431c        0x0 src/c/window_camera.c.57.o
+ .data          0x0000431c        0x0 src/c/window_garage.c.57.o
+ .data          0x0000431c        0x0 src/c/window_picker.c.57.o
+ .data          0x0000431c        0x0 src/c/window_scale.c.57.o
+ .data          0x0000431c       0x10 src/c/window_thermostat.c.57.o
+ .data          0x0000432c        0x0 src/c/window_vacuum.c.57.o
+ .data          0x0000432c        0x0 aplite/appinfo.auto.c.57.o
+ .data          0x0000432c        0x0 aplite/src/resource_ids.auto.c.57.o
+ .data          0x0000432c        0x0 src/message_keys.auto.c.57.o
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/aplite/lib/libpebble.a(tmp7jpKUopebble.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-atexit.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-exit.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-findfp.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-impure.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-init.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fini.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-lock.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-__atexit.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-__call_atexit.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-mallocr.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-mlock.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fwalk.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fclose.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-fflush.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-stdio.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-closer.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-reent.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-lseekr.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-readr.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-sbrkr.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-writer.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-sysconf.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-freer.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-errno.o)
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtend.o
+ .data          0x0000432c        0x0 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtn.o
  *(.data.*)
  .data.s_last_color
-                0x000042fc        0x4 src/c/menu_light_actions.c.57.o
- .data.s_last_brightness
-                0x00004300        0x4 src/c/menu_light_actions.c.57.o
- .data.rel.local.s_color_options
-                0x00004304       0x14 src/c/menu_light_actions.c.57.o
- .data.rel.local.s_brightness_options
-                0x00004318       0x14 src/c/menu_light_actions.c.57.o
- .data.s_device_index
                 0x0000432c        0x4 src/c/menu_light_actions.c.57.o
+ .data.s_last_brightness
+                0x00004330        0x4 src/c/menu_light_actions.c.57.o
+ .data.rel.local.s_color_options
+                0x00004334       0x14 src/c/menu_light_actions.c.57.o
+ .data.rel.local.s_brightness_options
+                0x00004348       0x14 src/c/menu_light_actions.c.57.o
+ .data.s_device_index
+                0x0000435c        0x4 src/c/menu_light_actions.c.57.o
  .data.rel.ro.local.s_type_names
-                0x00004330       0x2c src/c/menu_types.c.57.o
+                0x00004360       0x2c src/c/menu_types.c.57.o
  .data.s_device_index
-                0x0000435c        0x4 src/c/window_actions.c.57.o
+                0x0000438c        0x4 src/c/window_actions.c.57.o
  .data.s_progress_percent
-                0x00004360        0x4 src/c/window_camera.c.57.o
+                0x00004390        0x4 src/c/window_camera.c.57.o
  .data.s_device_index
-                0x00004364        0x4 src/c/window_camera.c.57.o
+                0x00004394        0x4 src/c/window_camera.c.57.o
  .data.s_device_index
-                0x00004368        0x4 src/c/window_garage.c.57.o
+                0x00004398        0x4 src/c/window_garage.c.57.o
  .data.s_device_index
-                0x0000436c        0x4 src/c/window_scale.c.57.o
+                0x0000439c        0x4 src/c/window_scale.c.57.o
  .data.s_device_index
-                0x00004370        0x4 src/c/window_thermostat.c.57.o
+                0x000043a0        0x4 src/c/window_thermostat.c.57.o
  .data.s_device_index
-                0x00004374        0x4 src/c/window_vacuum.c.57.o
+                0x000043a4        0x4 src/c/window_vacuum.c.57.o
  .data.MESSAGE_KEY_VacuumRequest
-                0x00004378        0x4 src/message_keys.auto.c.57.o
-                0x00004378                MESSAGE_KEY_VacuumRequest
- .data.MESSAGE_KEY_VacuumModeText
-                0x0000437c        0x4 src/message_keys.auto.c.57.o
-                0x0000437c                MESSAGE_KEY_VacuumModeText
- .data.MESSAGE_KEY_VacuumMode
-                0x00004380        0x4 src/message_keys.auto.c.57.o
-                0x00004380                MESSAGE_KEY_VacuumMode
- .data.MESSAGE_KEY_VacuumBattery
-                0x00004384        0x4 src/message_keys.auto.c.57.o
-                0x00004384                MESSAGE_KEY_VacuumBattery
- .data.MESSAGE_KEY_VacuumAction
-                0x00004388        0x4 src/message_keys.auto.c.57.o
-                0x00004388                MESSAGE_KEY_VacuumAction
- .data.MESSAGE_KEY_ThermoWorking
-                0x0000438c        0x4 src/message_keys.auto.c.57.o
-                0x0000438c                MESSAGE_KEY_ThermoWorking
- .data.MESSAGE_KEY_ThermoTemp
-                0x00004390        0x4 src/message_keys.auto.c.57.o
-                0x00004390                MESSAGE_KEY_ThermoTemp
- .data.MESSAGE_KEY_ThermoRequest
-                0x00004394        0x4 src/message_keys.auto.c.57.o
-                0x00004394                MESSAGE_KEY_ThermoRequest
- .data.MESSAGE_KEY_ThermoMode
-                0x00004398        0x4 src/message_keys.auto.c.57.o
-                0x00004398                MESSAGE_KEY_ThermoMode
- .data.MESSAGE_KEY_ThermoHumidity
-                0x0000439c        0x4 src/message_keys.auto.c.57.o
-                0x0000439c                MESSAGE_KEY_ThermoHumidity
- .data.MESSAGE_KEY_ThermoHeatSP
-                0x000043a0        0x4 src/message_keys.auto.c.57.o
-                0x000043a0                MESSAGE_KEY_ThermoHeatSP
- .data.MESSAGE_KEY_ThermoFan
-                0x000043a4        0x4 src/message_keys.auto.c.57.o
-                0x000043a4                MESSAGE_KEY_ThermoFan
- .data.MESSAGE_KEY_ThermoCoolSP
                 0x000043a8        0x4 src/message_keys.auto.c.57.o
-                0x000043a8                MESSAGE_KEY_ThermoCoolSP
- .data.MESSAGE_KEY_ThermoActionValue
+                0x000043a8                MESSAGE_KEY_VacuumRequest
+ .data.MESSAGE_KEY_VacuumModeText
                 0x000043ac        0x4 src/message_keys.auto.c.57.o
-                0x000043ac                MESSAGE_KEY_ThermoActionValue
- .data.MESSAGE_KEY_ThermoAction
+                0x000043ac                MESSAGE_KEY_VacuumModeText
+ .data.MESSAGE_KEY_VacuumMode
                 0x000043b0        0x4 src/message_keys.auto.c.57.o
-                0x000043b0                MESSAGE_KEY_ThermoAction
- .data.MESSAGE_KEY_ShortcutTrigger
+                0x000043b0                MESSAGE_KEY_VacuumMode
+ .data.MESSAGE_KEY_VacuumBattery
                 0x000043b4        0x4 src/message_keys.auto.c.57.o
-                0x000043b4                MESSAGE_KEY_ShortcutTrigger
- .data.MESSAGE_KEY_ShortcutName
+                0x000043b4                MESSAGE_KEY_VacuumBattery
+ .data.MESSAGE_KEY_VacuumAction
                 0x000043b8        0x4 src/message_keys.auto.c.57.o
-                0x000043b8                MESSAGE_KEY_ShortcutName
- .data.MESSAGE_KEY_ShortcutIndex
+                0x000043b8                MESSAGE_KEY_VacuumAction
+ .data.MESSAGE_KEY_ThermoWorking
                 0x000043bc        0x4 src/message_keys.auto.c.57.o
-                0x000043bc                MESSAGE_KEY_ShortcutIndex
- .data.MESSAGE_KEY_ShortcutCount
+                0x000043bc                MESSAGE_KEY_ThermoWorking
+ .data.MESSAGE_KEY_ThermoTemp
                 0x000043c0        0x4 src/message_keys.auto.c.57.o
-                0x000043c0                MESSAGE_KEY_ShortcutCount
- .data.MESSAGE_KEY_ScaleWeight
+                0x000043c0                MESSAGE_KEY_ThermoTemp
+ .data.MESSAGE_KEY_ThermoRequest
                 0x000043c4        0x4 src/message_keys.auto.c.57.o
-                0x000043c4                MESSAGE_KEY_ScaleWeight
- .data.MESSAGE_KEY_ScaleWater
+                0x000043c4                MESSAGE_KEY_ThermoRequest
+ .data.MESSAGE_KEY_ThermoMode
                 0x000043c8        0x4 src/message_keys.auto.c.57.o
-                0x000043c8                MESSAGE_KEY_ScaleWater
- .data.MESSAGE_KEY_ScaleMuscle
+                0x000043c8                MESSAGE_KEY_ThermoMode
+ .data.MESSAGE_KEY_ThermoHumidity
                 0x000043cc        0x4 src/message_keys.auto.c.57.o
-                0x000043cc                MESSAGE_KEY_ScaleMuscle
- .data.MESSAGE_KEY_ScaleDate
+                0x000043cc                MESSAGE_KEY_ThermoHumidity
+ .data.MESSAGE_KEY_ThermoHeatSP
                 0x000043d0        0x4 src/message_keys.auto.c.57.o
-                0x000043d0                MESSAGE_KEY_ScaleDate
- .data.MESSAGE_KEY_ScaleBodyFat
+                0x000043d0                MESSAGE_KEY_ThermoHeatSP
+ .data.MESSAGE_KEY_ThermoFan
                 0x000043d4        0x4 src/message_keys.auto.c.57.o
-                0x000043d4                MESSAGE_KEY_ScaleBodyFat
- .data.MESSAGE_KEY_ScaleBMI
+                0x000043d4                MESSAGE_KEY_ThermoFan
+ .data.MESSAGE_KEY_ThermoCoolSP
                 0x000043d8        0x4 src/message_keys.auto.c.57.o
-                0x000043d8                MESSAGE_KEY_ScaleBMI
- .data.MESSAGE_KEY_DeviceTypeIndex
+                0x000043d8                MESSAGE_KEY_ThermoCoolSP
+ .data.MESSAGE_KEY_ThermoActionValue
                 0x000043dc        0x4 src/message_keys.auto.c.57.o
-                0x000043dc                MESSAGE_KEY_DeviceTypeIndex
- .data.MESSAGE_KEY_DeviceType
+                0x000043dc                MESSAGE_KEY_ThermoActionValue
+ .data.MESSAGE_KEY_ThermoAction
                 0x000043e0        0x4 src/message_keys.auto.c.57.o
-                0x000043e0                MESSAGE_KEY_DeviceType
- .data.MESSAGE_KEY_DeviceState
+                0x000043e0                MESSAGE_KEY_ThermoAction
+ .data.MESSAGE_KEY_ShortcutTrigger
                 0x000043e4        0x4 src/message_keys.auto.c.57.o
-                0x000043e4                MESSAGE_KEY_DeviceState
- .data.MESSAGE_KEY_DeviceOnline
+                0x000043e4                MESSAGE_KEY_ShortcutTrigger
+ .data.MESSAGE_KEY_ShortcutName
                 0x000043e8        0x4 src/message_keys.auto.c.57.o
-                0x000043e8                MESSAGE_KEY_DeviceOnline
- .data.MESSAGE_KEY_DeviceName
+                0x000043e8                MESSAGE_KEY_ShortcutName
+ .data.MESSAGE_KEY_ShortcutIndex
                 0x000043ec        0x4 src/message_keys.auto.c.57.o
-                0x000043ec                MESSAGE_KEY_DeviceName
- .data.MESSAGE_KEY_DeviceIndex
+                0x000043ec                MESSAGE_KEY_ShortcutIndex
+ .data.MESSAGE_KEY_ShortcutCount
                 0x000043f0        0x4 src/message_keys.auto.c.57.o
-                0x000043f0                MESSAGE_KEY_DeviceIndex
- .data.MESSAGE_KEY_DeviceHasGarage
+                0x000043f0                MESSAGE_KEY_ShortcutCount
+ .data.MESSAGE_KEY_ScaleWeight
                 0x000043f4        0x4 src/message_keys.auto.c.57.o
-                0x000043f4                MESSAGE_KEY_DeviceHasGarage
- .data.MESSAGE_KEY_DeviceCount
+                0x000043f4                MESSAGE_KEY_ScaleWeight
+ .data.MESSAGE_KEY_ScaleWater
                 0x000043f8        0x4 src/message_keys.auto.c.57.o
-                0x000043f8                MESSAGE_KEY_DeviceCount
- .data.MESSAGE_KEY_CameraWidth
+                0x000043f8                MESSAGE_KEY_ScaleWater
+ .data.MESSAGE_KEY_ScaleMuscle
                 0x000043fc        0x4 src/message_keys.auto.c.57.o
-                0x000043fc                MESSAGE_KEY_CameraWidth
- .data.MESSAGE_KEY_CameraRequest
+                0x000043fc                MESSAGE_KEY_ScaleMuscle
+ .data.MESSAGE_KEY_ScaleDate
                 0x00004400        0x4 src/message_keys.auto.c.57.o
-                0x00004400                MESSAGE_KEY_CameraRequest
- .data.MESSAGE_KEY_CameraProgress
+                0x00004400                MESSAGE_KEY_ScaleDate
+ .data.MESSAGE_KEY_ScaleBodyFat
                 0x00004404        0x4 src/message_keys.auto.c.57.o
-                0x00004404                MESSAGE_KEY_CameraProgress
- .data.MESSAGE_KEY_CameraHeight
+                0x00004404                MESSAGE_KEY_ScaleBodyFat
+ .data.MESSAGE_KEY_ScaleBMI
                 0x00004408        0x4 src/message_keys.auto.c.57.o
-                0x00004408                MESSAGE_KEY_CameraHeight
- .data.MESSAGE_KEY_CameraEventType
+                0x00004408                MESSAGE_KEY_ScaleBMI
+ .data.MESSAGE_KEY_DeviceTypeIndex
                 0x0000440c        0x4 src/message_keys.auto.c.57.o
-                0x0000440c                MESSAGE_KEY_CameraEventType
- .data.MESSAGE_KEY_CameraEventTime
+                0x0000440c                MESSAGE_KEY_DeviceTypeIndex
+ .data.MESSAGE_KEY_DeviceType
                 0x00004410        0x4 src/message_keys.auto.c.57.o
-                0x00004410                MESSAGE_KEY_CameraEventTime
- .data.MESSAGE_KEY_CameraChunkTotal
+                0x00004410                MESSAGE_KEY_DeviceType
+ .data.MESSAGE_KEY_DeviceState
                 0x00004414        0x4 src/message_keys.auto.c.57.o
-                0x00004414                MESSAGE_KEY_CameraChunkTotal
- .data.MESSAGE_KEY_CameraChunkIndex
+                0x00004414                MESSAGE_KEY_DeviceState
+ .data.MESSAGE_KEY_DeviceOnline
                 0x00004418        0x4 src/message_keys.auto.c.57.o
-                0x00004418                MESSAGE_KEY_CameraChunkIndex
- .data.MESSAGE_KEY_CameraChunkData
+                0x00004418                MESSAGE_KEY_DeviceOnline
+ .data.MESSAGE_KEY_DeviceName
                 0x0000441c        0x4 src/message_keys.auto.c.57.o
-                0x0000441c                MESSAGE_KEY_CameraChunkData
- .data.MESSAGE_KEY_AuthStatus
+                0x0000441c                MESSAGE_KEY_DeviceName
+ .data.MESSAGE_KEY_DeviceIndex
                 0x00004420        0x4 src/message_keys.auto.c.57.o
-                0x00004420                MESSAGE_KEY_AuthStatus
- .data.MESSAGE_KEY_AuthMessage
+                0x00004420                MESSAGE_KEY_DeviceIndex
+ .data.MESSAGE_KEY_DeviceHasGarage
                 0x00004424        0x4 src/message_keys.auto.c.57.o
-                0x00004424                MESSAGE_KEY_AuthMessage
- .data.MESSAGE_KEY_AppReady
+                0x00004424                MESSAGE_KEY_DeviceHasGarage
+ .data.MESSAGE_KEY_DeviceCount
                 0x00004428        0x4 src/message_keys.auto.c.57.o
-                0x00004428                MESSAGE_KEY_AppReady
- .data.MESSAGE_KEY_ActionValue
+                0x00004428                MESSAGE_KEY_DeviceCount
+ .data.MESSAGE_KEY_CameraWidth
                 0x0000442c        0x4 src/message_keys.auto.c.57.o
-                0x0000442c                MESSAGE_KEY_ActionValue
- .data.MESSAGE_KEY_ActionType
+                0x0000442c                MESSAGE_KEY_CameraWidth
+ .data.MESSAGE_KEY_CameraRequest
                 0x00004430        0x4 src/message_keys.auto.c.57.o
-                0x00004430                MESSAGE_KEY_ActionType
- .data.MESSAGE_KEY_ActionToggle
+                0x00004430                MESSAGE_KEY_CameraRequest
+ .data.MESSAGE_KEY_CameraProgress
                 0x00004434        0x4 src/message_keys.auto.c.57.o
-                0x00004434                MESSAGE_KEY_ActionToggle
- .data.MESSAGE_KEY_ActionRefresh
+                0x00004434                MESSAGE_KEY_CameraProgress
+ .data.MESSAGE_KEY_CameraHeight
                 0x00004438        0x4 src/message_keys.auto.c.57.o
-                0x00004438                MESSAGE_KEY_ActionRefresh
+                0x00004438                MESSAGE_KEY_CameraHeight
+ .data.MESSAGE_KEY_CameraEventType
+                0x0000443c        0x4 src/message_keys.auto.c.57.o
+                0x0000443c                MESSAGE_KEY_CameraEventType
+ .data.MESSAGE_KEY_CameraEventTime
+                0x00004440        0x4 src/message_keys.auto.c.57.o
+                0x00004440                MESSAGE_KEY_CameraEventTime
+ .data.MESSAGE_KEY_CameraChunkTotal
+                0x00004444        0x4 src/message_keys.auto.c.57.o
+                0x00004444                MESSAGE_KEY_CameraChunkTotal
+ .data.MESSAGE_KEY_CameraChunkIndex
+                0x00004448        0x4 src/message_keys.auto.c.57.o
+                0x00004448                MESSAGE_KEY_CameraChunkIndex
+ .data.MESSAGE_KEY_CameraChunkData
+                0x0000444c        0x4 src/message_keys.auto.c.57.o
+                0x0000444c                MESSAGE_KEY_CameraChunkData
+ .data.MESSAGE_KEY_AuthStatus
+                0x00004450        0x4 src/message_keys.auto.c.57.o
+                0x00004450                MESSAGE_KEY_AuthStatus
+ .data.MESSAGE_KEY_AuthMessage
+                0x00004454        0x4 src/message_keys.auto.c.57.o
+                0x00004454                MESSAGE_KEY_AuthMessage
+ .data.MESSAGE_KEY_AppReady
+                0x00004458        0x4 src/message_keys.auto.c.57.o
+                0x00004458                MESSAGE_KEY_AppReady
+ .data.MESSAGE_KEY_ActionValue
+                0x0000445c        0x4 src/message_keys.auto.c.57.o
+                0x0000445c                MESSAGE_KEY_ActionValue
+ .data.MESSAGE_KEY_ActionType
+                0x00004460        0x4 src/message_keys.auto.c.57.o
+                0x00004460                MESSAGE_KEY_ActionType
+ .data.MESSAGE_KEY_ActionToggle
+                0x00004464        0x4 src/message_keys.auto.c.57.o
+                0x00004464                MESSAGE_KEY_ActionToggle
+ .data.MESSAGE_KEY_ActionRefresh
+                0x00004468        0x4 src/message_keys.auto.c.57.o
+                0x00004468                MESSAGE_KEY_ActionRefresh
 
-.igot.plt       0x0000443c        0x0
- .igot.plt      0x0000443c        0x0 src/c/WyzeControl.c.57.o
+.igot.plt       0x0000446c        0x0
+ .igot.plt      0x0000446c        0x0 src/c/WyzeControl.c.57.o
 
-.got            0x0000443c       0xe8
- .got           0x0000443c       0xe8 src/c/WyzeControl.c.57.o
+.got            0x0000446c       0xe8
+ .got           0x0000446c       0xe8 src/c/WyzeControl.c.57.o
 
-.got.plt        0x00004524        0xc
- .got.plt       0x00004524        0xc src/c/WyzeControl.c.57.o
-                0x00004524                _GLOBAL_OFFSET_TABLE_
+.got.plt        0x00004554        0xc
+ .got.plt       0x00004554        0xc src/c/WyzeControl.c.57.o
+                0x00004554                _GLOBAL_OFFSET_TABLE_
 
-.bss            0x00004530     0x1504
+.bss            0x00004560     0x1504
  *(.bss)
  *(.bss.*)
  .bss.s_image_target
-                0x00004530        0x4 src/c/WyzeControl.c.57.o
+                0x00004560        0x4 src/c/WyzeControl.c.57.o
  .bss.s_auth_message
-                0x00004534       0x20 src/c/WyzeControl.c.57.o
-                0x00004534                s_auth_message
+                0x00004564       0x20 src/c/WyzeControl.c.57.o
+                0x00004564                s_auth_message
  .bss.s_auth_state
-                0x00004554        0x4 src/c/WyzeControl.c.57.o
-                0x00004554                s_auth_state
+                0x00004584        0x4 src/c/WyzeControl.c.57.o
+                0x00004584                s_auth_state
  .bss.s_device_count
-                0x00004558        0x4 src/c/WyzeControl.c.57.o
-                0x00004558                s_device_count
+                0x00004588        0x4 src/c/WyzeControl.c.57.o
+                0x00004588                s_device_count
  .bss.s_current_type_index
-                0x0000455c        0x4 src/c/menu_devices.c.57.o
+                0x0000458c        0x4 src/c/menu_devices.c.57.o
  .bss.s_filtered_count
-                0x00004560        0x4 src/c/menu_devices.c.57.o
+                0x00004590        0x4 src/c/menu_devices.c.57.o
  .bss.s_filtered_indices
-                0x00004564       0xc8 src/c/menu_devices.c.57.o
+                0x00004594       0xc8 src/c/menu_devices.c.57.o
  .bss.s_title_layer
-                0x0000462c        0x4 src/c/menu_devices.c.57.o
+                0x0000465c        0x4 src/c/menu_devices.c.57.o
  .bss.s_menu_layer
-                0x00004630        0x4 src/c/menu_devices.c.57.o
- .bss.s_window  0x00004634        0x4 src/c/menu_devices.c.57.o
+                0x00004660        0x4 src/c/menu_devices.c.57.o
+ .bss.s_window  0x00004664        0x4 src/c/menu_devices.c.57.o
  .bss.s_title_layer
-                0x00004638        0x4 src/c/menu_light_actions.c.57.o
+                0x00004668        0x4 src/c/menu_light_actions.c.57.o
  .bss.s_menu_layer
-                0x0000463c        0x4 src/c/menu_light_actions.c.57.o
- .bss.s_window  0x00004640        0x4 src/c/menu_light_actions.c.57.o
+                0x0000466c        0x4 src/c/menu_light_actions.c.57.o
+ .bss.s_window  0x00004670        0x4 src/c/menu_light_actions.c.57.o
  .bss.s_confirm_timer
-                0x00004644        0x4 src/c/menu_shortcuts.c.57.o
+                0x00004674        0x4 src/c/menu_shortcuts.c.57.o
  .bss.s_confirm_layer
-                0x00004648        0x4 src/c/menu_shortcuts.c.57.o
+                0x00004678        0x4 src/c/menu_shortcuts.c.57.o
  .bss.s_title_layer
-                0x0000464c        0x4 src/c/menu_shortcuts.c.57.o
+                0x0000467c        0x4 src/c/menu_shortcuts.c.57.o
  .bss.s_menu_layer
-                0x00004650        0x4 src/c/menu_shortcuts.c.57.o
- .bss.s_window  0x00004654        0x4 src/c/menu_shortcuts.c.57.o
+                0x00004680        0x4 src/c/menu_shortcuts.c.57.o
+ .bss.s_window  0x00004684        0x4 src/c/menu_shortcuts.c.57.o
  .bss.s_shortcut_count
-                0x00004658        0x4 src/c/menu_shortcuts.c.57.o
-                0x00004658                s_shortcut_count
+                0x00004688        0x4 src/c/menu_shortcuts.c.57.o
+                0x00004688                s_shortcut_count
  .bss.s_title_layer
-                0x0000465c        0x4 src/c/menu_types.c.57.o
+                0x0000468c        0x4 src/c/menu_types.c.57.o
  .bss.s_menu_layer
-                0x00004660        0x4 src/c/menu_types.c.57.o
- .bss.s_window  0x00004664        0x4 src/c/menu_types.c.57.o
+                0x00004690        0x4 src/c/menu_types.c.57.o
+ .bss.s_window  0x00004694        0x4 src/c/menu_types.c.57.o
  .bss.s_lock_timer
-                0x00004668        0x4 src/c/window_actions.c.57.o
+                0x00004698        0x4 src/c/window_actions.c.57.o
  .bss.s_instruct_layer
-                0x0000466c        0x4 src/c/window_actions.c.57.o
+                0x0000469c        0x4 src/c/window_actions.c.57.o
  .bss.s_state_layer
-                0x00004670        0x4 src/c/window_actions.c.57.o
+                0x000046a0        0x4 src/c/window_actions.c.57.o
  .bss.s_name_layer
-                0x00004674        0x4 src/c/window_actions.c.57.o
+                0x000046a4        0x4 src/c/window_actions.c.57.o
  .bss.s_title_layer
-                0x00004678        0x4 src/c/window_actions.c.57.o
- .bss.s_window  0x0000467c        0x4 src/c/window_actions.c.57.o
+                0x000046a8        0x4 src/c/window_actions.c.57.o
+ .bss.s_window  0x000046ac        0x4 src/c/window_actions.c.57.o
  .bss.s_loading_buf
-                0x00004680       0x20 src/c/window_camera.c.57.o
+                0x000046b0       0x20 src/c/window_camera.c.57.o
  .bss.s_event_time_buf
-                0x000046a0       0x30 src/c/window_camera.c.57.o
- .bss.s_event_type_buf
                 0x000046d0       0x30 src/c/window_camera.c.57.o
+ .bss.s_event_type_buf
+                0x00004700       0x30 src/c/window_camera.c.57.o
  .bss.s_bw_chunks_total
-                0x00004700        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_chunks_received
-                0x00004704        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_img_total_bytes
-                0x00004708        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_img_height
-                0x0000470c        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_img_width
-                0x00004710        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_img_buffer
-                0x00004714        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_bitmap
-                0x00004718        0x4 src/c/window_camera.c.57.o
- .bss.s_bw_bitmap_layer
-                0x0000471c        0x4 src/c/window_camera.c.57.o
- .bss.s_event_time_layer
-                0x00004720        0x4 src/c/window_camera.c.57.o
- .bss.s_event_type_layer
-                0x00004724        0x4 src/c/window_camera.c.57.o
- .bss.s_loading_layer
-                0x00004728        0x4 src/c/window_camera.c.57.o
- .bss.s_name_layer
-                0x0000472c        0x4 src/c/window_camera.c.57.o
- .bss.s_title_layer
                 0x00004730        0x4 src/c/window_camera.c.57.o
- .bss.s_window  0x00004734        0x4 src/c/window_camera.c.57.o
- .bss.s_status_layer
-                0x00004738        0x4 src/c/window_garage.c.57.o
- .bss.s_hint_layer
-                0x0000473c        0x4 src/c/window_garage.c.57.o
- .bss.s_name_layer
-                0x00004740        0x4 src/c/window_garage.c.57.o
- .bss.s_title_layer
-                0x00004744        0x4 src/c/window_garage.c.57.o
- .bss.s_window  0x00004748        0x4 src/c/window_garage.c.57.o
- .bss.s_picker_title
-                0x0000474c       0x20 src/c/window_picker.c.57.o
- .bss.s_callback_context
-                0x0000476c        0x4 src/c/window_picker.c.57.o
- .bss.s_callback
-                0x00004770        0x4 src/c/window_picker.c.57.o
- .bss.s_option_count
-                0x00004774        0x4 src/c/window_picker.c.57.o
- .bss.s_options
-                0x00004778        0x4 src/c/window_picker.c.57.o
- .bss.s_title_layer
-                0x0000477c        0x4 src/c/window_picker.c.57.o
- .bss.s_menu_layer
-                0x00004780        0x4 src/c/window_picker.c.57.o
- .bss.s_window  0x00004784        0x4 src/c/window_picker.c.57.o
- .bss.s_stats_buf
-                0x00004788       0x80 src/c/window_scale.c.57.o
+ .bss.s_bw_chunks_received
+                0x00004734        0x4 src/c/window_camera.c.57.o
+ .bss.s_bw_img_total_bytes
+                0x00004738        0x4 src/c/window_camera.c.57.o
+ .bss.s_bw_img_height
+                0x0000473c        0x4 src/c/window_camera.c.57.o
+ .bss.s_bw_img_width
+                0x00004740        0x4 src/c/window_camera.c.57.o
+ .bss.s_bw_img_buffer
+                0x00004744        0x4 src/c/window_camera.c.57.o
+ .bss.s_bw_bitmap
+                0x00004748        0x4 src/c/window_camera.c.57.o
+ .bss.s_bw_bitmap_layer
+                0x0000474c        0x4 src/c/window_camera.c.57.o
+ .bss.s_event_time_layer
+                0x00004750        0x4 src/c/window_camera.c.57.o
+ .bss.s_event_type_layer
+                0x00004754        0x4 src/c/window_camera.c.57.o
  .bss.s_loading_layer
-                0x00004808        0x4 src/c/window_scale.c.57.o
+                0x00004758        0x4 src/c/window_camera.c.57.o
+ .bss.s_name_layer
+                0x0000475c        0x4 src/c/window_camera.c.57.o
+ .bss.s_title_layer
+                0x00004760        0x4 src/c/window_camera.c.57.o
+ .bss.s_window  0x00004764        0x4 src/c/window_camera.c.57.o
+ .bss.s_status_layer
+                0x00004768        0x4 src/c/window_garage.c.57.o
+ .bss.s_hint_layer
+                0x0000476c        0x4 src/c/window_garage.c.57.o
+ .bss.s_name_layer
+                0x00004770        0x4 src/c/window_garage.c.57.o
+ .bss.s_title_layer
+                0x00004774        0x4 src/c/window_garage.c.57.o
+ .bss.s_window  0x00004778        0x4 src/c/window_garage.c.57.o
+ .bss.s_picker_title
+                0x0000477c       0x20 src/c/window_picker.c.57.o
+ .bss.s_callback_context
+                0x0000479c        0x4 src/c/window_picker.c.57.o
+ .bss.s_callback
+                0x000047a0        0x4 src/c/window_picker.c.57.o
+ .bss.s_option_count
+                0x000047a4        0x4 src/c/window_picker.c.57.o
+ .bss.s_options
+                0x000047a8        0x4 src/c/window_picker.c.57.o
+ .bss.s_title_layer
+                0x000047ac        0x4 src/c/window_picker.c.57.o
+ .bss.s_menu_layer
+                0x000047b0        0x4 src/c/window_picker.c.57.o
+ .bss.s_window  0x000047b4        0x4 src/c/window_picker.c.57.o
+ .bss.s_stats_buf
+                0x000047b8       0x80 src/c/window_scale.c.57.o
+ .bss.s_loading_layer
+                0x00004838        0x4 src/c/window_scale.c.57.o
  .bss.s_stats_layer
-                0x0000480c        0x4 src/c/window_scale.c.57.o
+                0x0000483c        0x4 src/c/window_scale.c.57.o
  .bss.s_date_layer
-                0x00004810        0x4 src/c/window_scale.c.57.o
+                0x00004840        0x4 src/c/window_scale.c.57.o
  .bss.s_weight_layer
-                0x00004814        0x4 src/c/window_scale.c.57.o
+                0x00004844        0x4 src/c/window_scale.c.57.o
  .bss.s_title_layer
-                0x00004818        0x4 src/c/window_scale.c.57.o
- .bss.s_window  0x0000481c        0x4 src/c/window_scale.c.57.o
+                0x00004848        0x4 src/c/window_scale.c.57.o
+ .bss.s_window  0x0000484c        0x4 src/c/window_scale.c.57.o
  .bss.s_local_cool_sp
-                0x00004820        0x4 src/c/window_thermostat.c.57.o
+                0x00004850        0x4 src/c/window_thermostat.c.57.o
  .bss.s_local_heat_sp
-                0x00004824        0x4 src/c/window_thermostat.c.57.o
- .bss.s_sp_buf  0x00004828       0x30 src/c/window_thermostat.c.57.o
+                0x00004854        0x4 src/c/window_thermostat.c.57.o
+ .bss.s_sp_buf  0x00004858       0x30 src/c/window_thermostat.c.57.o
  .bss.s_mode_buf
-                0x00004858       0x28 src/c/window_thermostat.c.57.o
+                0x00004888       0x28 src/c/window_thermostat.c.57.o
  .bss.s_temp_buf
-                0x00004880       0x28 src/c/window_thermostat.c.57.o
+                0x000048b0       0x28 src/c/window_thermostat.c.57.o
  .bss.s_hint_layer
-                0x000048a8        0x4 src/c/window_thermostat.c.57.o
+                0x000048d8        0x4 src/c/window_thermostat.c.57.o
  .bss.s_sp_layer
-                0x000048ac        0x4 src/c/window_thermostat.c.57.o
+                0x000048dc        0x4 src/c/window_thermostat.c.57.o
  .bss.s_mode_layer
-                0x000048b0        0x4 src/c/window_thermostat.c.57.o
+                0x000048e0        0x4 src/c/window_thermostat.c.57.o
  .bss.s_temp_layer
-                0x000048b4        0x4 src/c/window_thermostat.c.57.o
+                0x000048e4        0x4 src/c/window_thermostat.c.57.o
  .bss.s_name_layer
-                0x000048b8        0x4 src/c/window_thermostat.c.57.o
+                0x000048e8        0x4 src/c/window_thermostat.c.57.o
  .bss.s_title_layer
-                0x000048bc        0x4 src/c/window_thermostat.c.57.o
- .bss.s_window  0x000048c0        0x4 src/c/window_thermostat.c.57.o
+                0x000048ec        0x4 src/c/window_thermostat.c.57.o
+ .bss.s_window  0x000048f0        0x4 src/c/window_thermostat.c.57.o
  .bss.s_battery_buf
-                0x000048c4       0x18 src/c/window_vacuum.c.57.o
+                0x000048f4       0x18 src/c/window_vacuum.c.57.o
  .bss.s_hint_layer
-                0x000048dc        0x4 src/c/window_vacuum.c.57.o
+                0x0000490c        0x4 src/c/window_vacuum.c.57.o
  .bss.s_battery_layer
-                0x000048e0        0x4 src/c/window_vacuum.c.57.o
+                0x00004910        0x4 src/c/window_vacuum.c.57.o
  .bss.s_mode_layer
-                0x000048e4        0x4 src/c/window_vacuum.c.57.o
+                0x00004914        0x4 src/c/window_vacuum.c.57.o
  .bss.s_name_layer
-                0x000048e8        0x4 src/c/window_vacuum.c.57.o
+                0x00004918        0x4 src/c/window_vacuum.c.57.o
  .bss.s_title_layer
-                0x000048ec        0x4 src/c/window_vacuum.c.57.o
- .bss.s_window  0x000048f0        0x4 src/c/window_vacuum.c.57.o
- COMMON         0x000048f4      0xd48 src/c/WyzeControl.c.57.o
-                0x000048f4                s_devices
- COMMON         0x0000563c      0x2d0 src/c/menu_shortcuts.c.57.o
-                0x0000563c                s_shortcuts
- COMMON         0x0000590c       0xc0 src/c/window_scale.c.57.o
-                0x0000590c                s_scale_data
- COMMON         0x000059cc       0x44 src/c/window_thermostat.c.57.o
-                0x000059cc                s_thermo_data
- COMMON         0x00005a10       0x24 src/c/window_vacuum.c.57.o
-                0x00005a10                s_vacuum_data
+                0x0000491c        0x4 src/c/window_vacuum.c.57.o
+ .bss.s_window  0x00004920        0x4 src/c/window_vacuum.c.57.o
+ COMMON         0x00004924      0xd48 src/c/WyzeControl.c.57.o
+                0x00004924                s_devices
+ COMMON         0x0000566c      0x2d0 src/c/menu_shortcuts.c.57.o
+                0x0000566c                s_shortcuts
+ COMMON         0x0000593c       0xc0 src/c/window_scale.c.57.o
+                0x0000593c                s_scale_data
+ COMMON         0x000059fc       0x44 src/c/window_thermostat.c.57.o
+                0x000059fc                s_thermo_data
+ COMMON         0x00005a40       0x24 src/c/window_vacuum.c.57.o
+                0x00005a40                s_vacuum_data
 
 DISCARD
  libc.a(*)
@@ -2576,7 +2576,7 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .comment       0x00000038       0x39 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc.a(libc_a-errno.o)
  .comment       0x00000038       0x39 /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/crtend.o
 
-.debug_info     0x00000000     0xbc59
+.debug_info     0x00000000     0xbc62
  .debug_info    0x00000000     0x178e src/c/WyzeControl.c.57.o
  .debug_info    0x0000178e      0xc84 src/c/menu_devices.c.57.o
  .debug_info    0x00002412      0xc7c src/c/menu_light_actions.c.57.o
@@ -2584,15 +2584,15 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .debug_info    0x00004132      0xfc1 src/c/menu_types.c.57.o
  .debug_info    0x000050f3      0x456 src/c/title_bar.c.57.o
  .debug_info    0x00005549      0xa52 src/c/window_actions.c.57.o
- .debug_info    0x00005f9b     0x1446 src/c/window_camera.c.57.o
- .debug_info    0x000073e1      0x9b2 src/c/window_garage.c.57.o
- .debug_info    0x00007d93      0xacf src/c/window_picker.c.57.o
- .debug_info    0x00008862      0x940 src/c/window_scale.c.57.o
- .debug_info    0x000091a2     0x131b src/c/window_thermostat.c.57.o
- .debug_info    0x0000a4bd      0xfc2 src/c/window_vacuum.c.57.o
- .debug_info    0x0000b47f      0x33e aplite/appinfo.auto.c.57.o
- .debug_info    0x0000b7bd       0x8f aplite/src/resource_ids.auto.c.57.o
- .debug_info    0x0000b84c      0x40d src/message_keys.auto.c.57.o
+ .debug_info    0x00005f9b     0x144f src/c/window_camera.c.57.o
+ .debug_info    0x000073ea      0x9b2 src/c/window_garage.c.57.o
+ .debug_info    0x00007d9c      0xacf src/c/window_picker.c.57.o
+ .debug_info    0x0000886b      0x940 src/c/window_scale.c.57.o
+ .debug_info    0x000091ab     0x131b src/c/window_thermostat.c.57.o
+ .debug_info    0x0000a4c6      0xfc2 src/c/window_vacuum.c.57.o
+ .debug_info    0x0000b488      0x33e aplite/appinfo.auto.c.57.o
+ .debug_info    0x0000b7c6       0x8f aplite/src/resource_ids.auto.c.57.o
+ .debug_info    0x0000b855      0x40d src/message_keys.auto.c.57.o
 
 .debug_abbrev   0x00000000     0x2874
  .debug_abbrev  0x00000000      0x3cf src/c/WyzeControl.c.57.o
@@ -2613,7 +2613,7 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .debug_abbrev  0x0000282a       0x4a src/message_keys.auto.c.57.o
 
 .debug_loclists
-                0x00000000     0x211d
+                0x00000000     0x2162
  .debug_loclists
                 0x00000000      0x699 src/c/WyzeControl.c.57.o
  .debug_loclists
@@ -2629,17 +2629,17 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .debug_loclists
                 0x0000122c      0x190 src/c/window_actions.c.57.o
  .debug_loclists
-                0x000013bc      0x432 src/c/window_camera.c.57.o
+                0x000013bc      0x477 src/c/window_camera.c.57.o
  .debug_loclists
-                0x000017ee      0x147 src/c/window_garage.c.57.o
+                0x00001833      0x147 src/c/window_garage.c.57.o
  .debug_loclists
-                0x00001935      0x22c src/c/window_picker.c.57.o
+                0x0000197a      0x22c src/c/window_picker.c.57.o
  .debug_loclists
-                0x00001b61       0xdd src/c/window_scale.c.57.o
+                0x00001ba6       0xdd src/c/window_scale.c.57.o
  .debug_loclists
-                0x00001c3e      0x2e1 src/c/window_thermostat.c.57.o
+                0x00001c83      0x2e1 src/c/window_thermostat.c.57.o
  .debug_loclists
-                0x00001f1f      0x1fe src/c/window_vacuum.c.57.o
+                0x00001f64      0x1fe src/c/window_vacuum.c.57.o
 
 .debug_aranges  0x00000000      0x560
  .debug_aranges
@@ -2704,7 +2704,7 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .debug_rnglists
                 0x000004f5       0x5e src/c/window_vacuum.c.57.o
 
-.debug_line     0x00000000     0x55fc
+.debug_line     0x00000000     0x5619
  .debug_line    0x00000000      0xac0 src/c/WyzeControl.c.57.o
  .debug_line    0x00000ac0      0x699 src/c/menu_devices.c.57.o
  .debug_line    0x00001159      0x539 src/c/menu_light_actions.c.57.o
@@ -2712,15 +2712,15 @@ LOAD /Users/jaredwuerzburger/Library/Application Support/Pebble SDK/SDKs/4.9.169
  .debug_line    0x00001b97      0x6a1 src/c/menu_types.c.57.o
  .debug_line    0x00002238      0x218 src/c/title_bar.c.57.o
  .debug_line    0x00002450      0x52c src/c/window_actions.c.57.o
- .debug_line    0x0000297c      0x8df src/c/window_camera.c.57.o
- .debug_line    0x0000325b      0x544 src/c/window_garage.c.57.o
- .debug_line    0x0000379f      0x462 src/c/window_picker.c.57.o
- .debug_line    0x00003c01      0x4f9 src/c/window_scale.c.57.o
- .debug_line    0x000040fa      0x9a0 src/c/window_thermostat.c.57.o
- .debug_line    0x00004a9a      0x6da src/c/window_vacuum.c.57.o
- .debug_line    0x00005174      0x1cf aplite/appinfo.auto.c.57.o
- .debug_line    0x00005343      0x160 aplite/src/resource_ids.auto.c.57.o
- .debug_line    0x000054a3      0x159 src/message_keys.auto.c.57.o
+ .debug_line    0x0000297c      0x8fc src/c/window_camera.c.57.o
+ .debug_line    0x00003278      0x544 src/c/window_garage.c.57.o
+ .debug_line    0x000037bc      0x462 src/c/window_picker.c.57.o
+ .debug_line    0x00003c1e      0x4f9 src/c/window_scale.c.57.o
+ .debug_line    0x00004117      0x9a0 src/c/window_thermostat.c.57.o
+ .debug_line    0x00004ab7      0x6da src/c/window_vacuum.c.57.o
+ .debug_line    0x00005191      0x1cf aplite/appinfo.auto.c.57.o
+ .debug_line    0x00005360      0x160 aplite/src/resource_ids.auto.c.57.o
+ .debug_line    0x000054c0      0x159 src/message_keys.auto.c.57.o
 
 .debug_str      0x00000000     0x25d9
  .debug_str     0x00000000     0x25d9 src/c/WyzeControl.c.57.o
