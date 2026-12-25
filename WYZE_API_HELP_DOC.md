@@ -174,7 +174,7 @@ Events/actions/timers (api.wyzecam.com):
 
 - `/app/v2/device/get_event_list` — camera events ✅ validated
 - `/app/v2/device_event/set_read_state_list`
-- `/app/v2/auto/run_action` — shortcut execution ✅ validated
+- `/app/v2/auto/run_action` — ✅ validated for `garage_door_trigger` only
 - `/app/v2/auto/run_action_list` — ❌ returns INVALID_PARAMETER for MeshLight
 - `/app/v2/device/timer/get`
 - `/app/v2/device/timer/set`
@@ -321,7 +321,7 @@ Current PKJS flow is aligned to working local tests:
 - Light controls: brightness (P1501), color temp (P1502), hex RGB color (P1507) — all via `set_property`
 - Camera events: `get_event_list` with `sv` param, image URL from `file_list[0].url`
 - Scale data: HMAC-signed GET to `wyze-scale-service.wyzecam.com/plugin/scale/get_latest_record`
-- Shortcuts: `run_action` with `action_key`
+- Shortcuts: not supported. No known call lists them: `run_action_list` executes actions, and `auto_group/get_list` (sv `46d88bb23b724ba9978a8f5476140143`) returned an empty list on an account that had a shortcut (2026-12-25, `tools/probe_shortcuts.js`)
 - Locks: display-only, "Cloud control unsupported" messaging
 
 ### Device Type Mapping (product_type → type_index)

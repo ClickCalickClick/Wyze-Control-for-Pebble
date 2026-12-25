@@ -16,7 +16,6 @@ Wyze Control for Pebble is intended for users who want the most useful parts of 
 
 - Turning devices on and off quickly.
 - Checking whether a device is online and what state it is in.
-- Triggering recurring automations and shortcuts.
 - Viewing important device information in a compact format.
 - Keeping the most common smart home actions available with minimal friction.
 
@@ -58,12 +57,6 @@ The Wyze Scale view is presented as a read-only summary of the latest available 
 - Measurement date and time.
 
 This turns the Pebble into a compact health dashboard for quick reference, without forcing you into a more complex mobile health app.
-
-### Shortcuts and automations
-
-The app exposes Wyze shortcuts and rules so you can launch your existing automations from the watch. That is especially useful for recurring routines like "Goodnight," "Away," or any custom action sequence you already use in Wyze.
-
-Rather than recreating logic on the watch, the app acts as a fast trigger for the automations you already rely on.
 
 ### Garage door controller
 
@@ -170,6 +163,6 @@ Wyze Control for Pebble is built around that philosophy. It gives Wyze users a c
 2. Open the configuration page on your phone.
 3. Enter your Wyze credentials and the required API keys.
 4. Save the settings and allow the app to sync your device list.
-5. Start using your watch to control lights, plugs, cameras, scale data, shortcuts, and garage devices.
+5. Start using your watch to control lights, plugs, cameras, scale data, and garage devices.
 
 *Note: Wyze Control for Pebble requires a Wyze account and the appropriate API keys. Cloud control is not available for Bluetooth-only locks.*

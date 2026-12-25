@@ -2,11 +2,10 @@
 #include "wyze_data.h"
 
 // Define known device categories
-// Row 0 is Shortcuts (special), rows 1+ are device categories
-static char *s_type_names[] = {"* Shortcuts", "Lights", "Plugs", "Switches", "Cameras", "Locks", "Garage Doors", "Scales", "Vacuums", "Thermostats", "Others"};
-static int s_type_indices[] = {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 99};
-#define NUM_ROWS 11
-// To re-enable TEST menu: add "** TEST **" to s_type_names, -99 to s_type_indices, set NUM_ROWS=10
+static char *s_type_names[] = {"Lights", "Plugs", "Switches", "Cameras", "Locks", "Garage Doors", "Scales", "Vacuums", "Thermostats", "Others"};
+static int s_type_indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 99};
+#define NUM_ROWS 10
+// To re-enable TEST menu: add "** TEST **" to s_type_names, -99 to s_type_indices, increment NUM_ROWS
 
 static Window *s_window;
 static MenuLayer *s_menu_layer;
@@ -22,18 +21,6 @@ static uint16_t menu_get_num_rows_callback(MenuLayer *menu_layer, uint16_t secti
 
 static void menu_draw_row_callback(GContext* ctx, const Layer *cell_layer, MenuIndex *cell_index, void *data) {
   int target_type = s_type_indices[cell_index->row];
-
-  // Shortcuts row
-  if (target_type == -1) {
-    char buf[32];
-    if (s_shortcut_count > 0) {
-      snprintf(buf, sizeof(buf), "%d Available", s_shortcut_count);
-    } else {
-      snprintf(buf, sizeof(buf), "Tap to load");
-    }
-    menu_cell_basic_draw(ctx, cell_layer, s_type_names[cell_index->row], buf, NULL);
-    return;
-  }
 
   /* TEST row — uncommented for testing, see test_menu_instructions.md to re-disable
   if (target_type == -99) {
@@ -74,11 +61,6 @@ static void menu_draw_row_callback(GContext* ctx, const Layer *cell_layer, MenuI
 
 static void menu_select_callback(MenuLayer *menu_layer, MenuIndex *cell_index, void *data) {
   int target_type = s_type_indices[cell_index->row];
-  if (target_type == -1) {
-    // Shortcuts
-    menu_shortcuts_window_push();
-    return;
-  }
   /* TEST: inject test credentials — uncommented for testing, see test_menu_instructions.md
   if (target_type == -99) {
     s_auth_state = 1;
