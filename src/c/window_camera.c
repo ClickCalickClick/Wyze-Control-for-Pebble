@@ -223,7 +223,7 @@ void window_camera_receive_event(const char *event_type, const char *event_time)
 void window_camera_receive_progress(int percent) {
   set_loading_percent(percent);
 }
-
+#ifndef PBL_PLATFORM_APLITE  // aplite's version is at the end of this file
 void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data, int data_len, int width, int height) {
 #ifdef PBL_COLOR
   // First chunk: allocate buffer
@@ -247,7 +247,7 @@ void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data
   if (!s_img_buffer) return;
 
   // Copy chunk data into buffer
-  int offset = chunk_index * 1500;  // Must match JS CAM_CHUNK_SIZE
+  int offset = chunk_index * CAM_CHUNK_BYTES;
   int copy_len = data_len;
   if (offset + copy_len > s_img_total_bytes) {
     copy_len = s_img_total_bytes - offset;
@@ -314,7 +314,7 @@ void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data
   if (!s_bw_img_buffer) return;
 
   // Copy chunk data into buffer
-  int offset = chunk_index * 1500;  // Must match JS CAM_CHUNK_SIZE
+  int offset = chunk_index * CAM_CHUNK_BYTES;
   int copy_len = data_len;
   if (offset + copy_len > s_bw_img_total_bytes) {
     copy_len = s_bw_img_total_bytes - offset;
@@ -356,7 +356,7 @@ void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data
   }
 #endif
 }
-
+#endif
 void window_camera_push(int device_index) {
   APP_LOG(APP_LOG_LEVEL_INFO, "Camera: push dev_idx=%d", device_index);
   s_device_index = device_index;
@@ -372,3 +372,40 @@ void window_camera_push(int device_index) {
   }
   window_stack_push(s_window, true);
 }
+
+#ifdef PBL_PLATFORM_APLITE
+// Writes each chunk straight into the bitmap: there is no room for a second copy of the
+// picture. The phone packs rows the way a 1-bit GBitmap does, padded to 4 bytes.
+void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data, int data_len, int width, int height) {
+  if (!s_bw_bitmap_layer) return;  // The window closed while the picture was on its way
+
+  if (chunk_index == 0) {
+    bitmap_layer_set_bitmap(s_bw_bitmap_layer, NULL);
+    free_bw_image();
+    s_bw_bitmap = gbitmap_create_blank(GSize(width, height), GBitmapFormat1Bit);
+    if (!s_bw_bitmap) {
+      APP_LOG(APP_LOG_LEVEL_ERROR, "Camera: no memory for picture");
+      text_layer_set_text(s_loading_layer, "Memory error");
+      return;
+    }
+    s_bw_img_total_bytes = gbitmap_get_bytes_per_row(s_bw_bitmap) * height;
+    s_bw_chunks_received = 0;
+  }
+  if (!s_bw_bitmap) return;
+
+  int offset = chunk_index * CAM_CHUNK_BYTES;
+  if (offset < 0 || offset >= s_bw_img_total_bytes) return;
+  int copy_len = data_len;
+  if (offset + copy_len > s_bw_img_total_bytes) copy_len = s_bw_img_total_bytes - offset;
+  memcpy(gbitmap_get_data(s_bw_bitmap) + offset, data, copy_len);
+  s_bw_chunks_received++;
+
+  if (s_bw_chunks_received < chunk_total) {
+    set_loading_percent(85 + (15 * s_bw_chunks_received) / chunk_total);
+    return;
+  }
+  set_loading_percent(100);  // A late progress message must not cover the picture
+  bitmap_layer_set_bitmap(s_bw_bitmap_layer, s_bw_bitmap);
+  text_layer_set_text(s_loading_layer, "");
+}
+#endif

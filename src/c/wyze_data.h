@@ -1,19 +1,38 @@
 #pragma once
 #include <pebble.h>
 
+// The original Pebble and Pebble Steel (aplite) give an app 24 KB for its code and all
+// its data, so they get a shorter device list, narrower fields and small messages.
+#ifdef PBL_PLATFORM_APLITE
+#define MAX_DEVICES 30
+#define CAM_CHUNK_BYTES 500          // Must match CAM_CHUNK_SIZE_APLITE in index.js
+#define INBOX_BYTES 600              // One picture chunk plus its four numbers
+#define OUTBOX_BYTES 64              // The largest request is three numbers
+// Log lines are left out as well: their text alone takes several hundred bytes
+#undef APP_LOG
+#define APP_LOG(...) ((void)0)
+typedef int8_t device_field_t;
+typedef uint8_t device_index_t;
+#else
 #define MAX_DEVICES 50
+#define CAM_CHUNK_BYTES 1500         // Must match CAM_CHUNK_SIZE in index.js
+#define INBOX_BYTES app_message_inbox_size_maximum()
+#define OUTBOX_BYTES 512
+typedef int device_field_t;
+typedef int device_index_t;
+#endif
 #define TITLE_BAR_HEIGHT PBL_IF_ROUND_ELSE(44, 20)
 // Wyze brand accent. Closest 6-bit Pebble palette match to Wyze's green (~#00C19A).
 #define WYZE_GREEN GColorJaegerGreen
 
 typedef struct {
-  int id;
-  int type_index;
+  device_field_t id;
+  device_field_t type_index;
   char name[32];
   char type_name[16];
-  int state;
-  int online;
-  int has_garage;
+  device_field_t state;
+  device_field_t online;
+  device_field_t has_garage;
 } WyzeDevice;
 
 extern WyzeDevice s_devices[MAX_DEVICES];
