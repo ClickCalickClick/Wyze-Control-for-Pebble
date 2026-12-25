@@ -8,6 +8,7 @@
 *   **Stay Signed In keeps working** after you save settings again.
 *   **Easier to fix a wrong API key:** correct just the key. You don't need to type your password again.
 *   **Clearer sign-in errors:** the watch says when sign-in failed, and Settings lists what to check.
+*   **Shortcuts menu removed:** it never loaded, because we found no way to get the list from Wyze.
 
 ## Version 1.0.0 (First Release)
 **April 17, 2026**
