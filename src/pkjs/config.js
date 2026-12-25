@@ -10,7 +10,7 @@ module.exports = function createClayConfig(statusHtml) {
     },
     {
       "type": "text",
-      "defaultValue": "Generate an API Key and Key ID via the <a href='https://developer-api-console.wyze.com/' target='_blank'>Wyze Developer Console</a>."
+      "defaultValue": "Generate an API Key and Key ID via the <a href='https://developer-api-console.wyze.com/' target='_blank'>Wyze Developer Console</a>. Use the same Wyze account you enter below. Keys last one year, then you need a new one.<br><br>Two-factor authentication can stay on: signing in with an API Key normally skips the code."
     },
     {
       "type": "text",
@@ -34,6 +34,7 @@ module.exports = function createClayConfig(statusHtml) {
           "messageKey": "WyzePassword",
           "defaultValue": "",
           "label": "Wyze Password",
+          "description": "If you sign in to Wyze with Google or Apple, this app needs an account that has its own Wyze password.",
           "attributes": {
             "type": "password"
           }

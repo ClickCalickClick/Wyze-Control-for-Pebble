@@ -28,7 +28,8 @@ This app is built to run on all Pebble hardware:
 
 ### Known Limitations
 *   **Bluetooth Locks:** Devices that use only direct Bluetooth (like the Wyze Lock Bolt without a Wi-Fi gateway) can display their status but cannot be controlled remotely via the cloud API.
-*   **MFA Support:** Multi-Factor Authentication is not yet supported during the initial login process.
+*   **Two-Factor Authentication:** It can stay on. Signing in with a Wyze API Key normally skips the code; if Wyze still asks for one, the app cannot enter it and says so in Settings.
+*   **Google or Apple Sign-In:** The app needs a Wyze account that has its own password.
 
 ### Getting Started
 1. Install the app on your Pebble.

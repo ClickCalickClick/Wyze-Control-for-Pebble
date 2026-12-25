@@ -59,7 +59,7 @@ static void menu_draw_row_callback(GContext* ctx, const Layer *cell_layer, MenuI
 
   char buf[32];
   if (s_auth_state == 0) {
-      snprintf(buf, sizeof(buf), "Open Settings on phone");
+      snprintf(buf, sizeof(buf), "%s", s_auth_message[0] ? s_auth_message : "Open Settings on phone");
   } else if (s_auth_state == 1) {
       snprintf(buf, sizeof(buf), "%s", s_auth_message[0] ? s_auth_message : "Loading...");
   } else if (s_auth_state == 3) {

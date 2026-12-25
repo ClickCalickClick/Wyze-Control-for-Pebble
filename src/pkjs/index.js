@@ -150,6 +150,7 @@ function syncSettingsFromClayStorage() {
     return;
   }
   SETTINGS = parsed;
+  cleanCredentialFields();
 
   // Persist the default-on "Stay Signed In" state so it is explicit in storage rather
   // than relying on the implicit Clay UI default (see isAutoReauthEnabled).
@@ -161,6 +162,16 @@ function syncSettingsFromClayStorage() {
       console.log('Failed to persist default WyzeAutoReauth: ' + writeErr);
     }
   }
+}
+
+// Phone keyboards and copy/paste add stray spaces that Wyze rejects as bad credentials.
+// The password is deliberately left alone: a space can be part of it.
+function cleanCredentialFields() {
+  ['WyzeEmail', 'WyzeKeyID', 'WyzeAPIKey'].forEach(function(key) {
+    if (typeof SETTINGS[key] === 'string') {
+      SETTINGS[key] = SETTINGS[key].replace(/[\s\u200B\uFEFF]+/g, '');
+    }
+  });
 }
 
 function isAutoReauthEnabled() {
@@ -327,6 +338,35 @@ function sendAuthProgressToWatch(text) {
   });
 }
 
+// Tell the watch that sign-in failed and why. The reason has to follow the status,
+// because the watch clears its message when the status arrives. Max 31 characters.
+function sendAuthFailureToWatch(reason) {
+  sendAuthStatusToWatch(0);
+  sendAuthProgressToWatch(reason);
+}
+
+// Turn a rejected login into something the user can act on. Wyze gives the same vague
+// error for a wrong password and a wrong key, so list what to check.
+function describeLoginFailure(status, wyzeMessage) {
+  var detail = 'Login failed (HTTP ' + status + ').' + (wyzeMessage ? ' ' + wyzeMessage : '');
+  if (status === 429) {
+    return { settings: detail + ' Too many attempts. Wait a while, then try again.',
+             watch: 'Too many tries, wait' };
+  }
+  if (status >= 500) {
+    return { settings: detail + ' Wyze is having trouble. Try again later.',
+             watch: 'Wyze is down, try later' };
+  }
+  return {
+    settings: detail + '<br><br>Please check:' +
+      '<br>- Your Wyze email and password. If you sign in to Wyze with Google or Apple, ' +
+      'use an account that has its own Wyze password.' +
+      '<br>- The API Key and Key ID are from that same Wyze account, and are not swapped.' +
+      '<br>- The API Key has not expired. Wyze keys last one year.',
+    watch: 'Login failed, see Settings'
+  };
+}
+
 // authenticateWyze now takes an optional rawPassword parameter (already wiped from storage).
 // On app launch (ready event), pass null — it will use the cached token.
 function authenticateWyze(rawPassword, callback) {
@@ -375,8 +415,9 @@ function authenticateWyze(rawPassword, callback) {
 
     s_auth_in_flight = true;
     // Single exit point: clears the lock, resolves this caller, then any queued waiters.
-    var finish = function(err) {
+    var finish = function(err, watchReason) {
       s_auth_in_flight = false;
+      if (err) sendAuthFailureToWatch(watchReason || 'Login failed, see Settings');
       if (callback) callback(err);
       notifyAuthWaiters(err);
     };
@@ -403,8 +444,10 @@ function authenticateWyze(rawPassword, callback) {
             finish(null);
           } else if (res.mfa_options && res.mfa_options.length) {
             console.log('MFA challenge returned.');
-            setAuthStatus('error', 'MFA challenge required. Not yet supported.');
-            finish(new Error('mfa_required'));
+            setAuthStatus('error', 'Wyze asked for a two-factor code, which this app cannot ' +
+              'enter. A valid API Key and Key ID normally skip that step, so create a new ' +
+              'key in the Wyze Developer Console and try again.');
+            finish(new Error('mfa_required'), 'Wyze wants a 2FA code');
           } else {
             console.log('No access_token in response.');
             setAuthStatus('error', 'Token not present in Wyze response.');
@@ -417,20 +460,21 @@ function authenticateWyze(rawPassword, callback) {
         }
       } else {
         console.log('Wyze login failed:', req.status);
-        var failureMessage = 'Login failed (HTTP ' + req.status + ').';
+        var wyzeMessage = '';
         try {
           var errorRes = JSON.parse(req.responseText);
           if (errorRes && (errorRes.description || errorRes.msg)) {
-            failureMessage += ' ' + (errorRes.description || errorRes.msg);
+            wyzeMessage = String(errorRes.description || errorRes.msg);
           }
         } catch (parseErr) {}
-        setAuthStatus('error', failureMessage);
-        finish(new Error('login_http_' + req.status));
+        var failure = describeLoginFailure(req.status, wyzeMessage);
+        setAuthStatus('error', failure.settings);
+        finish(new Error('login_http_' + req.status), failure.watch);
       }
     };
     req.onerror = function() {
       setAuthStatus('error', 'Network error contacting Wyze.');
-      finish(new Error('network_error'));
+      finish(new Error('network_error'), 'Cannot reach Wyze');
     };
     req.send(JSON.stringify({
       email: SETTINGS.WyzeEmail,
@@ -577,8 +621,7 @@ function recoverAuth(callback) {
             sendAuthProgressToWatch('Signed in');
             if (callback) callback(null);
           } else {
-            setAuthStatus('error', 'Session expired. Auto re-auth failed — re-enter password.');
-            sendAuthStatusToWatch(0);
+            // authenticateWyze has already told Settings and the watch why it failed.
             if (callback) callback(err || new Error('reauth_failed'));
           }
         });
@@ -648,7 +691,7 @@ function ensureAuth(callback) {
         sendAuthProgressToWatch('Signed in');
         if (callback) callback(null);
       } else {
-        sendAuthStatusToWatch(0);
+        // authenticateWyze has already told Settings and the watch why it failed.
         if (callback) callback(err || new Error('reauth_failed'));
       }
     });
@@ -2004,6 +2047,11 @@ Pebble.addEventListener('showConfiguration', function(e) {
 
 Pebble.addEventListener('webviewclosed', function(event) {
   if (!event || !event.response || event.response === 'CANCELLED') return;
+  // Clay replaces its whole stored object on save, which drops our saved password hash.
+  // Remember it so that saving without retyping the password (for example, to change only
+  // the API key) can still sign in.
+  var previousEmail = SETTINGS.WyzeEmail;
+  var previousHash = SETTINGS.WyzePasswordHash;
   try {
     // Calling getSettings saves flattened props directly into localStorage 'clay-settings'
     clay.getSettings(event.response); 
@@ -2012,6 +2060,12 @@ Pebble.addEventListener('webviewclosed', function(event) {
   }
   
   syncSettingsFromClayStorage();
+  cleanCredentialFields();
+  // Only for the same account: the hash is useless, and misleading, with another email.
+  if (previousHash && SETTINGS.WyzeEmail === previousEmail) {
+    SETTINGS.WyzePasswordHash = previousHash;
+  }
+  localStorage.setItem('clay-settings', JSON.stringify(SETTINGS));
   
   // SECURITY: Grab password before wiping from storage so auth can use it in-memory only.
   var rawPassword = SETTINGS.WyzePassword || null;
