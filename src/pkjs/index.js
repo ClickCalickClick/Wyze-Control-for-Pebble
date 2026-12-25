@@ -942,96 +942,6 @@ function garageControl(id, actionValue, isRetry) {
   req.send(JSON.stringify(payload));
 }
 
-// Shortcuts
-var shortcutList = [];
-
-function fetchShortcuts(isRetry) {
-  if (!wyzeToken) return;
-  console.log('Fetching shortcuts...');
-  var req = new XMLHttpRequest();
-  req.open('POST', 'https://api.wyzecam.com/app/v2/auto/run_action_list', true);
-  req.setRequestHeader('Content-Type', 'application/json;charset=utf-8');
-  req.onload = function() {
-    if (req.readyState === 4 && isExpiredResponse(req) && !isRetry) {
-      console.log('Shortcuts hit expired token, recovering...');
-      recoverAuth(function(err) {
-        if (!err) fetchShortcuts(true);
-        else Pebble.sendAppMessage({"ShortcutCount": 0});
-      });
-      return;
-    }
-    if (req.readyState === 4 && req.status === 200) {
-      try {
-        var json = JSON.parse(req.responseText);
-        if (json.code === 1 && json.data && json.data.action_list) {
-          shortcutList = [];
-          var actions = json.data.action_list;
-          for (var i = 0; i < actions.length && i < 20; i++) {
-            shortcutList.push({
-              id: i,
-              key: actions[i].action_key || '',
-              name: actions[i].action_name || ('Shortcut ' + (i + 1))
-            });
-          }
-          sendShortcutsToWatch();
-        } else {
-          console.log('Shortcuts response: code=' + json.code);
-          Pebble.sendAppMessage({"ShortcutCount": 0});
-        }
-      } catch (e) {
-        console.log('Shortcuts parse error:', e);
-        Pebble.sendAppMessage({"ShortcutCount": 0});
-      }
-    }
-  };
-  req.onerror = function() {
-    console.log('Shortcuts fetch error');
-  };
-  var payload = buildWyzeBasePayload();
-  req.send(JSON.stringify(payload));
-}
-
-function sendShortcutsToWatch() {
-  Pebble.sendAppMessage({"ShortcutCount": shortcutList.length}, function() {
-    sendNextShortcut(0);
-  });
-}
-
-function sendNextShortcut(index) {
-  if (index >= shortcutList.length) return;
-  var s = shortcutList[index];
-  Pebble.sendAppMessage({
-    "ShortcutIndex": index,
-    "ShortcutName": s.name.substring(0, 31)
-  }, function() {
-    setTimeout(function() { sendNextShortcut(index + 1); }, 50);
-  }, function() {
-    setTimeout(function() { sendNextShortcut(index); }, 1500);
-  });
-}
-
-function triggerShortcut(id) {
-  if (id < 0 || id >= shortcutList.length || !wyzeToken) return;
-  var sc = shortcutList[id];
-  console.log('Triggering shortcut: ' + sc.name + ' (key=' + sc.key + ')');
-  var req = new XMLHttpRequest();
-  req.open('POST', 'https://api.wyzecam.com/app/v2/auto/run_action', true);
-  req.setRequestHeader('Content-Type', 'application/json;charset=utf-8');
-  req.onload = function() {
-    if (req.readyState === 4 && req.status === 200) {
-      try {
-        var json = JSON.parse(req.responseText);
-        console.log('Shortcut trigger result: code=' + json.code);
-      } catch (e) {
-        console.log('Shortcut trigger parse error');
-      }
-    }
-  };
-  var payload = buildWyzeBasePayload();
-  payload.action_key = sc.key;
-  req.send(JSON.stringify(payload));
-}
-
 // Scale data via wyze-scale-service.wyzecam.com
 // Uses HMAC-MD5 signed requests (ExServiceClient pattern)
 var SCALE_SIGNING_SECRET = 'wyze_app_secret_key_132';
@@ -1885,7 +1795,7 @@ function runReauthSelfTest() {
         (fail === 0 ? 'ALL PASS ✅' : 'FAILURES ❌') + ' =====');
       s_selftest_running = false;
       // Leave the app in a good state for normal use.
-      ensureAuth(function(err) { if (!err) { fetchDevices(); fetchShortcuts(); } });
+      ensureAuth(function(err) { if (!err) { fetchDevices(); } });
       return;
     }
 
@@ -1944,7 +1854,6 @@ Pebble.addEventListener('ready', function(e) {
     }
     sendAuthProgressToWatch('Loading…');
     fetchDevices();
-    fetchShortcuts();
   });
 });
 
@@ -2043,8 +1952,6 @@ Pebble.addEventListener('appmessage', function(e) {
     } else {
       toggleDevice(d.ActionToggle);
     }
-  } else if (d.ShortcutTrigger !== undefined) {
-    triggerShortcut(d.ShortcutTrigger);
   } else if (d.CameraRequest !== undefined) {
     fetchCameraEvent(d.CameraRequest);
   } else if (d.GarageRequest !== undefined) {
@@ -2052,7 +1959,6 @@ Pebble.addEventListener('appmessage', function(e) {
     fetchCameraEvent(d.GarageRequest);
   } else if (d.ActionRefresh !== undefined) {
     fetchDevices();
-    fetchShortcuts();
   } else if (d.ActionLogout !== undefined) {
     wyzeLogout();
   /* TEST AUTH — uncomment for testing, see test_menu_instructions.md to re-disable
@@ -2064,7 +1970,6 @@ Pebble.addEventListener('appmessage', function(e) {
     authenticateWyze('YOUR_PASSWORD', function() {
       sendAuthStatusToWatch(1);
       fetchDevices();
-      fetchShortcuts();
     });
   */
   } else if (d.AppReady) {
@@ -2077,11 +1982,9 @@ Pebble.addEventListener('appmessage', function(e) {
     sendAuthStatusToWatch(1);
     if (wyzeToken) {
         fetchDevices();
-        fetchShortcuts();
     } else {
         authenticateWyze(null, function() {
           fetchDevices();
-          fetchShortcuts();
         });
     }
   }

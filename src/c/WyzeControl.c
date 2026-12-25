@@ -53,30 +53,6 @@ static void in_recv_handler(DictionaryIterator *iter, void *context) {
     return;
   }
 
-  // Shortcut data from JS
-  Tuple *sc_count_t = dict_find(iter, MESSAGE_KEY_ShortcutCount);
-  if (sc_count_t) {
-    s_shortcut_count = sc_count_t->value->int32;
-    if (s_shortcut_count > MAX_SHORTCUTS) s_shortcut_count = MAX_SHORTCUTS;
-    APP_LOG(APP_LOG_LEVEL_INFO, "Preparing for %d shortcuts", s_shortcut_count);
-    if (s_shortcut_count == 0) menu_types_reload_data();
-    return;
-  }
-
-  Tuple *sc_idx_t = dict_find(iter, MESSAGE_KEY_ShortcutIndex);
-  if (sc_idx_t && sc_idx_t->value->int32 < MAX_SHORTCUTS) {
-    int idx = sc_idx_t->value->int32;
-    s_shortcuts[idx].id = idx;
-    Tuple *sc_name_t = dict_find(iter, MESSAGE_KEY_ShortcutName);
-    if (sc_name_t) strncpy(s_shortcuts[idx].name, sc_name_t->value->cstring, sizeof(s_shortcuts[idx].name) - 1);
-    if (idx == s_shortcut_count - 1) {
-      APP_LOG(APP_LOG_LEVEL_INFO, "Finished receiving %d shortcuts", s_shortcut_count);
-      menu_shortcuts_reload_data();
-      menu_types_reload_data();
-    }
-    return;
-  }
-
   // Vacuum status from JS
   Tuple *vac_bat_t = dict_find(iter, MESSAGE_KEY_VacuumBattery);
   if (vac_bat_t) {
