@@ -13,6 +13,9 @@ var WYZE_PHONE_ID = 'wyze_developer_api';
 var WYZE_SC = 'a626948714654991afd3c0dbd7cdb901';
 var WYZE_SV_DEVICE_LIST = 'c417b62d72ee44bf933054bdca183e77';
 var WYZE_SV_SET_PROPERTY = '44b6d5640c4d4978baba65c8ab9a6d6e';
+var WYZE_SV_SET_PROPERTY_LIST = 'a8290b86080a481982b97045b8710611';
+var WYZE_SV_SET_DEVICE_LIST_PROPERTY = 'ddb9baef0d7f44379cd6bfaa8698e682';
+var WYZE_SV_RUN_ACTION_LIST = '5e02224ae0c64d328154737602d28833';
 var WYZE_SV_REFRESH_TOKEN = 'd91914dd28b7492ab9dd17f7707d35a3';
 
 // iOS-style params required for camera event image URLs (from docker-wyze-bridge)
@@ -703,7 +706,7 @@ function tryParseCode(text) {
 
 // True when an XHR response indicates the access token is expired/invalid.
 function isExpiredResponse(req) {
-  return req.status === 401 || (req.status === 200 && tryParseCode(req.responseText) === 2001);
+  return req.status === 401 || (req.status === 200 && Number(tryParseCode(req.responseText)) === 2001);
 }
 
 function refreshWyzeToken(callback) {
@@ -779,57 +782,129 @@ function refreshWyzeToken(callback) {
   req.send(JSON.stringify(payload));
 }
 
-function toggleDevice(id, isRetry) {
-  var dev = deviceList[id];
-  if (!dev || !wyzeToken) return;
-  
+// POST a control request to api.wyzecam.com, recovering an expired session once.
+// callback(err) — err null means Wyze accepted the command; err.rejected is true when
+// Wyze answered but refused it, as opposed to a network or sign-in failure.
+function wyzeControlPost(path, fields, callback, isRetry) {
   var req = new XMLHttpRequest();
-  req.open('POST', 'https://api.wyzecam.com/app/v2/device/set_property', true);
+  req.open('POST', 'https://api.wyzecam.com' + path, true);
   req.setRequestHeader('Content-Type', 'application/json;charset=utf-8');
   req.onload = function() {
-    if (req.readyState === 4 && isExpiredResponse(req) && !isRetry) {
-      console.log('Toggle hit expired token, recovering...');
+    if (req.readyState !== 4) return;
+    if (isExpiredResponse(req) && !isRetry) {
+      console.log('Control request hit expired token, recovering...');
       recoverAuth(function(err) {
-        if (!err) toggleDevice(id, true);
-        else Pebble.sendAppMessage({ "DeviceIndex": id, "DeviceState": dev.state });
+        if (err) callback(err);
+        else wyzeControlPost(path, fields, callback, true);
       });
       return;
     }
-    if (req.readyState === 4 && req.status === 200) {
-       try {
-         var json = JSON.parse(req.responseText);
-         if (json.code == 1 || json.msg === 'SUCCESS') {
-           console.log('Toggle success for device ' + id);
-           dev.state = dev.state === 1 ? 0 : 1;
-           Pebble.sendAppMessage({
-             "DeviceIndex": id,
-             "DeviceState": dev.state
-           });
-           setTimeout(function() { fetchDevices(); }, 2000);
-         } else {
-           console.log('Toggle failed: code=' + json.code + ' msg=' + json.msg);
-           Pebble.sendAppMessage({ "DeviceIndex": id, "DeviceState": dev.state });
-         }
-       } catch (e) {
-         console.log("Toggle parse error", e);
-         Pebble.sendAppMessage({ "DeviceIndex": id, "DeviceState": dev.state });
-       }
-    } else {
-      console.log("Toggle HTTP error: " + req.status);
-      Pebble.sendAppMessage({ "DeviceIndex": id, "DeviceState": dev.state });
+    var json = null;
+    try { json = JSON.parse(req.responseText); } catch (e) {}
+    if (req.status === 200 && json && (json.code == 1 || json.msg === 'SUCCESS')) {
+      callback(null);
+      return;
     }
+    var error = new Error('http=' + req.status + ' code=' + (json && json.code) + ' msg=' + (json && json.msg));
+    error.rejected = true;
+    callback(error);
   };
-  req.onerror = function() {
-    console.log("Toggle network error");
-    Pebble.sendAppMessage({ "DeviceIndex": id, "DeviceState": dev.state });
-  };
+  req.onerror = function() { callback(new Error('network error')); };
   var payload = buildWyzeBasePayload();
-  payload.sv = WYZE_SV_SET_PROPERTY;
-  payload.device_mac = dev.mac;
-  payload.device_model = dev.model;
-  payload.pid = 'P3';
-  payload.pvalue = dev.state === 1 ? '0' : '1';
+  for (var key in fields) payload[key] = fields[key];
   req.send(JSON.stringify(payload));
+}
+
+// The ways Wyze accepts a property change. Which one a device obeys depends on its
+// type, and the wrong one can answer SUCCESS while the device does nothing.
+var PROPERTY_SENDERS = {
+  // One property on one device: plugs, switches, cameras, and HL_A19C2 bulbs.
+  single: function(dev, pid, pvalue, callback) {
+    wyzeControlPost('/app/v2/device/set_property', {
+      sv: WYZE_SV_SET_PROPERTY,
+      device_mac: dev.mac,
+      device_model: dev.model,
+      pid: pid,
+      pvalue: pvalue
+    }, callback);
+  },
+  // White bulbs: brightness and color temperature.
+  list: function(dev, pid, pvalue, callback) {
+    wyzeControlPost('/app/v2/device/set_property_list', {
+      sv: WYZE_SV_SET_PROPERTY_LIST,
+      device_mac: dev.mac,
+      device_model: dev.model,
+      property_list: [{ pid: pid, pvalue: pvalue }]
+    }, callback);
+  },
+  // White bulbs: power. Current WLPA19 firmware ignores P3 sent any other way.
+  bulk: function(dev, pid, pvalue, callback) {
+    wyzeControlPost('/app/v2/device_list/set_property_list', {
+      sv: WYZE_SV_SET_DEVICE_LIST_PROPERTY,
+      device_list: [{
+        device_mac: dev.mac,
+        device_model: dev.model,
+        property_list: [{ pid: pid, pvalue: pvalue }]
+      }]
+    }, callback);
+  },
+  // Color (mesh) bulbs.
+  mesh: function(dev, pid, pvalue, callback) {
+    wyzeControlPost('/app/v2/auto/run_action_list', {
+      sv: WYZE_SV_RUN_ACTION_LIST,
+      action_list: [{
+        instance_id: dev.mac,
+        provider_key: dev.model,
+        action_key: 'set_mesh_property',
+        action_params: { list: [{ mac: dev.mac, plist: [{ pid: pid, pvalue: pvalue }] }] }
+      }]
+    }, callback);
+  }
+};
+
+// Senders to try for a device, best first. Later ones run only if Wyze rejects the
+// earlier one.
+function propertySendersFor(dev, pid) {
+  if (dev.productType === 'MeshLight') {
+    // HL_A19C2 is live-verified on set_property and rejects set_mesh_property
+    // (WYZE_API_HELP_DOC.md section 5). Other mesh models need set_mesh_property.
+    return dev.model === 'HL_A19C2' ? ['single', 'mesh'] : ['mesh', 'single'];
+  }
+  if (dev.productType === 'Light') {
+    return [pid === 'P3' ? 'bulk' : 'list', 'single'];
+  }
+  return ['single'];
+}
+
+function sendDeviceProperty(dev, pid, pvalue, callback) {
+  var senders = propertySendersFor(dev, pid);
+  function attempt(n) {
+    var label = dev.model + ' ' + pid + '=' + pvalue + ' via ' + senders[n];
+    PROPERTY_SENDERS[senders[n]](dev, pid, pvalue, function(err) {
+      if (!err) {
+        console.log('Property set accepted: ' + label);
+        callback(null);
+        return;
+      }
+      console.log('Property set failed: ' + label + ' (' + err.message + ')');
+      if (err.rejected && n + 1 < senders.length) attempt(n + 1);
+      else callback(err);
+    });
+  }
+  attempt(0);
+}
+
+function toggleDevice(id) {
+  var dev = deviceList[id];
+  if (!dev || !wyzeToken) return;
+
+  var newState = dev.state === 1 ? 0 : 1;
+  sendDeviceProperty(dev, 'P3', String(newState), function(err) {
+    if (!err) dev.state = newState;
+    // On failure this puts the watch's optimistic update back.
+    Pebble.sendAppMessage({ "DeviceIndex": id, "DeviceState": dev.state });
+    if (!err) setTimeout(function() { fetchDevices(); }, 2000);
+  });
 }
 
 // Advanced property control (brightness, color temp, hue)
@@ -864,36 +939,10 @@ function setDeviceProperty(id, actionType, actionValue) {
     return;
   }
 
-  console.log('Setting property for device ' + id + ': pid=' + pid + ' pvalue=' + pvalue);
-  var req = new XMLHttpRequest();
-  req.open('POST', 'https://api.wyzecam.com/app/v2/device/set_property', true);
-  req.setRequestHeader('Content-Type', 'application/json;charset=utf-8');
-  req.onload = function() {
-    if (req.readyState === 4 && req.status === 200) {
-      try {
-        var json = JSON.parse(req.responseText);
-        if (json.code == 1 || json.msg === 'SUCCESS') {
-          console.log('Property set success: pid=' + pid);
-        } else {
-          console.log('Property set failed: code=' + json.code + ' msg=' + json.msg);
-        }
-      } catch (e) {
-        console.log('Property set parse error', e);
-      }
-    }
+  sendDeviceProperty(dev, pid, pvalue, function() {
     // Refresh device list to sync true state
     setTimeout(function() { fetchDevices(); }, 2000);
-  };
-  req.onerror = function() {
-    console.log('Property set network error');
-  };
-  var payload = buildWyzeBasePayload();
-  payload.sv = WYZE_SV_SET_PROPERTY;
-  payload.device_mac = dev.mac;
-  payload.device_model = dev.model;
-  payload.pid = pid;
-  payload.pvalue = pvalue;
-  req.send(JSON.stringify(payload));
+  });
 }
 
 // Garage door control: blind toggle via run_action

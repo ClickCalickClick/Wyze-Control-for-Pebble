@@ -124,6 +124,20 @@ Base fields from device-list call, plus:
 - `POST /app/v2/auto/run_action_list` with `set_mesh_property` returns `INVALID_PARAMETER` for all tested operations.
 - Use `set_property` for all MeshLight control. Confirmed working for power, brightness, color temp, and hex RGB.
 
+### Other bulb models need other endpoints
+
+The two points above were validated on `HL_A19C2` only. Other bulbs can answer `SUCCESS` to
+`set_property` and do nothing. The routing below follows wyzeapy 0.10.0 and wyze-sdk 2.3.19 and
+has not been checked on real bulbs from this repo.
+
+| Bulb | Power (P3) | Brightness, color temperature | Color |
+|------|------------|-------------------------------|-------|
+| `HL_A19C2` | `device/set_property` | `device/set_property` | `device/set_property` |
+| Other `MeshLight` (`WLPA19C`, `HL_BR30C`) | `auto/run_action_list` | `auto/run_action_list` | `auto/run_action_list` |
+| `Light` (`WLPA19`, `HL_HWB2`) | `device_list/set_property_list` | `device/set_property_list` | not supported |
+
+`run_action_list` needs `sv: 5e02224ae0c64d328154737602d28833` and action key `set_mesh_property`.
+
 ### Success criteria
 
 - HTTP status `200`
