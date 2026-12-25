@@ -227,7 +227,7 @@ void window_garage_receive_chunk(int chunk_index, int chunk_total, uint8_t *data
 
   if (!s_img_buffer) return;
 
-  int offset = chunk_index * 1500;  // Must match JS CAM_CHUNK_SIZE
+  int offset = chunk_index * CAM_CHUNK_BYTES;
   int copy_len = data_len;
   if (offset + copy_len > s_img_total_bytes) {
     copy_len = s_img_total_bytes - offset;

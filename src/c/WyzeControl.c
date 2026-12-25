@@ -200,7 +200,7 @@ static void in_dropped_handler(AppMessageResult reason, void *context) {
 void wyze_app_message_init(void) {
   app_message_register_inbox_received(in_recv_handler);
   app_message_register_inbox_dropped(in_dropped_handler);
-  app_message_open(app_message_inbox_size_maximum(), 512);
+  app_message_open(INBOX_BYTES, OUTBOX_BYTES);
 }
 
 void wyze_data_toggle_device(int device_id) {
