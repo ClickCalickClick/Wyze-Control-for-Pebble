@@ -1,5 +1,16 @@
 # Release Notes - Wyze Control for Pebble
 
+## Version 1.4.0
+
+**After updating:** if the Pebble app asks, allow Wyze Control to use the internet. It needs this to reach Wyze.
+
+*   **More bulbs work:** power, brightness and color changes now use the commands that other Wyze bulb models expect.
+*   **Stay Signed In keeps working** after you save settings again.
+*   **Easier to fix a wrong API key:** correct just the key. You don't need to type your password again.
+*   **Clearer sign-in errors:** the watch says when sign-in failed, and Settings lists what to check.
+*   **Shortcuts menu removed:** it never loaded, because we found no way to get the list from Wyze.
+*   **Original Pebble and Pebble Steel:** fixed running out of memory. These two watches show up to 30 devices.
+
 ## Version 1.0.0 (First Release)
 **April 17, 2026**
 
