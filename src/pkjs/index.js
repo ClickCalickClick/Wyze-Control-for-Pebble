@@ -24,7 +24,8 @@ var WYZE_CAM_SV_EVENT_LIST = '782ced6909a44d92a1f70d582bbe88be';
 var WYZE_CAM_APP_NAME = 'com.hualai.WyzeCam';
 var WYZE_CAM_APP_VERSION = '2.50.6.9';
 var WYZE_CAM_USER_AGENT = 'Wyze/2.50.6.9 (iPhone; iOS 17.0; Scale/3.00)';
-var CAM_CHUNK_SIZE = 1500;
+var CAM_CHUNK_SIZE = 1500;       // Must match CAM_CHUNK_BYTES in wyze_data.h
+var CAM_CHUNK_SIZE_APLITE = 500; // The original Pebble has no room for bigger messages
 var CAM_TARGET_W_DEFAULT = 144;
 var CAM_TARGET_H_DEFAULT = 84;
 var CAM_PROGRESS_EVENT_END = 20;
@@ -249,6 +250,13 @@ function isHardRefreshFailure(statusCode, responseJson) {
     msg.indexOf('token expired') >= 0 ||
     msg.indexOf('refresh token') >= 0 ||
     msg.indexOf('unauthorized') >= 0;
+}
+
+function getCameraChunkSize() {
+  try {
+    if (Pebble.getActiveWatchInfo().platform === 'aplite') return CAM_CHUNK_SIZE_APLITE;
+  } catch (e) {}
+  return CAM_CHUNK_SIZE;
 }
 
 function getCameraTargetSize() {
@@ -1492,7 +1500,7 @@ function processJpegResponse(jpegData, progressRequestId) {
       // B&W: Floyd-Steinberg dither to 1-bit, packed for GBitmapFormat1Bit
       var pebbleData = ditherTo1Bit(rgba, srcW, srcH, targetW, targetH, progressRequestId);
       console.log('Pebble 1-bit: ' + pebbleData.length + ' bytes');
-      var totalChunks = Math.ceil(pebbleData.length / CAM_CHUNK_SIZE);
+      var totalChunks = Math.ceil(pebbleData.length / getCameraChunkSize());
       emitCameraProgress(progressRequestId, CAM_PROGRESS_PROCESS_END, true);
       sendImageChunk(pebbleData, 0, totalChunks, targetW, targetH, progressRequestId);
     } else {
@@ -1514,7 +1522,7 @@ function processJpegResponse(jpegData, progressRequestId) {
         }
       }
       console.log('Pebble 8-bit: ' + pebbleData.length + ' bytes');
-      var totalChunks = Math.ceil(pebbleData.length / CAM_CHUNK_SIZE);
+      var totalChunks = Math.ceil(pebbleData.length / getCameraChunkSize());
       emitCameraProgress(progressRequestId, CAM_PROGRESS_PROCESS_END, true);
       sendImageChunk(pebbleData, 0, totalChunks, targetW, targetH, progressRequestId);
     }
@@ -1528,8 +1536,9 @@ function sendImageChunk(data, chunkIndex, totalChunks, width, height, progressRe
     console.log('All image chunks sent');
     return;
   }
-  var start = chunkIndex * 1500;
-  var end = Math.min(start + 1500, data.length);
+  var chunkSize = getCameraChunkSize();
+  var start = chunkIndex * chunkSize;
+  var end = Math.min(start + chunkSize, data.length);
   var chunk = Array.prototype.slice.call(data, start, end);
 
   // The transfer-phase percent is now derived on the watch from the chunks it has

@@ -4,7 +4,7 @@
 static Window *s_window;
 static MenuLayer *s_menu_layer;
 static TextLayer *s_title_layer;
-static int s_filtered_indices[MAX_DEVICES];
+static device_index_t s_filtered_indices[MAX_DEVICES];
 static int s_filtered_count = 0;
 static int s_current_type_index = 0;
 
