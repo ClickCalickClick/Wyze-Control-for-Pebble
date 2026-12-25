@@ -63,17 +63,6 @@ extern ScaleData s_scale_data;
 void window_scale_push(int device_index);
 void window_scale_refresh(void);
 
-// Shortcuts
-#define MAX_SHORTCUTS 20
-typedef struct {
-  int id;
-  char name[32];
-} WyzeShortcut;
-extern WyzeShortcut s_shortcuts[MAX_SHORTCUTS];
-extern int s_shortcut_count;
-void menu_shortcuts_window_push(void);
-void menu_shortcuts_reload_data(void);
-
 // Camera
 void window_camera_push(int device_index);
 void window_camera_receive_chunk(int chunk_index, int chunk_total, uint8_t *data, int data_len, int width, int height);

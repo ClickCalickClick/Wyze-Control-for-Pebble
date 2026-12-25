@@ -26,7 +26,6 @@ Wyze Control for Pebble is a comprehensive control center for your Wyze ecosyste
 *   **Camera Thumbnails:** View the most recent motion event thumbnail from your Wyze Cams directly on your wrist. Images are optimized and dithered for all Pebble screens.
 *   **Garage Door Control:** Monitor real-time status (Open/Closed) and control your Wyze Garage Door Controller with large, easy-to-press buttons.
 *   **Health Metrics:** View your latest Wyze Scale data, including Weight, Body Fat %, BMI, Muscle Mass, and Body Water.
-*   **Wyze Shortcuts:** Trigger your custom Wyze Rules and Shortcuts (e.g., "Goodnight", "I'm Home") with a single tap.
 *   **Device Status:** At-a-glance monitoring of device online/offline status and current states.
 
 ### Supported Platforms
