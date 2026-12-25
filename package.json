@@ -18,6 +18,20 @@
     "capabilities": [
       "configurable"
     ],
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "parameters": { "domains": ["wyze.com"] },
+        "reason": "To sign in to your Wyze account and show camera pictures",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "parameters": { "domains": ["wyzecam.com"] },
+        "reason": "To list and control your Wyze devices",
+        "required": true
+      }
+    ],
     "targetPlatforms": [
       "aplite",
       "basalt",
